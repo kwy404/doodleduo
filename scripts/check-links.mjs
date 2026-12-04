@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
-const pages = [...walk('docs').filter((f) => f.endsWith('.html')), 'README.md', 'i18n/README.pt-BR.md'].filter((f) => existsSync(f));
+const pages = [...walk('docs').filter((f) => f.endsWith('.html')), 'README.md', 'i18n/README.pt-BR.md', 'i18n/README.es.md', 'i18n/README.ja.md'].filter((f) => existsSync(f));
 const broken = [];
 let local = 0;
 const external = new Set();
