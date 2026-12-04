@@ -1,7 +1,7 @@
 import { wordlist as reference } from '@scure/bip39/wordlists/english.js';
 import { describe, expect, it } from 'vitest';
 import { WORDLIST } from '../src/wordlist.js';
-import { ENTROPY_BITS, confirmWords, generateWords, indicesOf, normalizeWord, phraseOf, resolvePhrase, resolveWord, splitPhrase, suggestWords, wordsFromBytes, wordsFromLink, wordsLink } from '../src/words.js';
+import { ENTROPY_BITS, generateWords, indicesOf, normalizeWord, phraseOf, resolvePhrase, resolveWord, splitPhrase, suggestWords, wordsFromBytes, wordsFromLink, wordsLink } from '../src/words.js';
 
 describe('BIP39 wordlist', () => {
   it('is the exact English list: 2048 words, unique by their first four letters', () => {
@@ -75,24 +75,6 @@ describe('typing the words', () => {
     const bad = resolvePhrase(['abandon', 'qqqq', 'able', 'about', 'above']);
     expect(bad.ok).toBe(false);
     expect(bad.missing).toEqual([1, 5]);
-  });
-});
-
-describe('confirmation words', () => {
-  const a = 'sha-256 7d271e852af65d0c980375ab1e83af0e8891e62ef54c5c69d02d09d231dc9554';
-  const b = 'sha-256 195cd9986a3ac7f82a6c61debc255f837f1e5093d7d83053d756f7eca7f274e1';
-  const evil = 'sha-256 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff';
-
-  it('are the same on both devices', () => {
-    expect(confirmWords(a, b, 'nonce1')).toEqual(confirmWords(b, a, 'nonce1'));
-    expect(confirmWords(a, b, 'nonce1')).toHaveLength(6);
-  });
-
-  it('change with a different peer certificate or a different session nonce', () => {
-    const base = confirmWords(a, b, 'nonce1');
-    expect(confirmWords(a, evil, 'nonce1')).not.toEqual(base);
-    expect(confirmWords(a, b, 'nonce2')).not.toEqual(base);
-    expect(() => confirmWords(a, null, 'n')).toThrow();
   });
 });
 

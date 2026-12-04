@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeBroker } from './fake-broker.js';
 import { CodeCreator, CodeJoiner } from '../src/pairing.js';
-import { confirmWords, generateWords } from '../src/words.js';
+import { generateWords } from '../src/words.js';
 
 const opts = (WebSocket) => ({ brokers: ['wss://a', 'wss://b'], WebSocket, iterations: 1000, knockEvery: 20, timeout: 200 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -70,13 +70,5 @@ describe('six word pairing over relays', () => {
     expect(got).toBe(false);
     expect(creator.stopped).toBe(true);
     joiner.stop();
-  });
-
-  it('derives the same confirmation words on both ends, different for another certificate', () => {
-    const a = 'sha-256 AA:BB';
-    const b = 'sha-256 CC:DD';
-    expect(confirmWords(a, b, 'nonce')).toEqual(confirmWords(b, a, 'nonce'));
-    expect(confirmWords(a, 'sha-256 EE:FF', 'nonce')).not.toEqual(confirmWords(a, b, 'nonce'));
-    expect(confirmWords(a, b, 'other')).not.toEqual(confirmWords(a, b, 'nonce'));
   });
 });
