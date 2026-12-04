@@ -1,223 +1,307 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<html lang="en" data-theme="light">
+<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;r.setAttribute('data-theme',t==='light'?'light':'dark');r.style.colorScheme=t==='light'?'light':'dark'}catch(e){}})();</script>
-<title>doodleduo: draw together on one endless slate</title>
-<meta name="description" content="An infinite whiteboard you draw on with up to four friends at the same time, peer to peer in the browser. Six words, a QR code or a link to connect, no account.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t)}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.style.colorScheme='only '+t})();</script>
+<script>(function(){try{var k='doodleduo:lang',s=localStorage.getItem(k);if(s)return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(l==='pt'||l==='es'||l==='ja'){localStorage.setItem(k,l);location.replace(l+'/'+location.search+location.hash)}else localStorage.setItem(k,'en')}catch(e){}})();</script>
+<title>doodleduo: free online whiteboard to draw together</title>
+<meta name="description" content="Draw together on an endless online whiteboard with up to four friends. Chat, voice, camera and screen sharing, peer to peer. No account, six words to join.">
+<link rel="canonical" href="https://kwy404.github.io/doodleduo/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/doodleduo/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/doodleduo/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/doodleduo/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/doodleduo/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/doodleduo/">
 <meta name="author" content="Alexandre Kohler">
-<meta name="theme-color" content="#efeee9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
-<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<meta name="theme-color" content="#f2f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1a21" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="doodleduo: draw together on one endless slate">
-<meta property="og:description" content="An infinite whiteboard you draw on with up to four friends at the same time, peer to peer in the browser.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Kalam:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
-<link rel="stylesheet" href="site.css">
-<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="site.js"></script>
+<meta property="og:site_name" content="doodleduo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="doodleduo: free online whiteboard to draw together">
+<meta property="og:description" content="Draw together on an endless online whiteboard with up to four friends. Chat, voice, camera and screen sharing, peer to peer. No account, six words to join.">
+<meta property="og:url" content="https://kwy404.github.io/doodleduo/">
+<meta property="og:image" content="https://kwy404.github.io/doodleduo/og.png?v=22f0268ed9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="doodleduo: a steamed bathroom mirror with a doodle, and two rubber ducks in a tub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="doodleduo: free online whiteboard to draw together">
+<meta name="twitter:description" content="Draw together on an endless online whiteboard with up to four friends. Chat, voice, camera and screen sharing, peer to peer. No account, six words to join.">
+<meta name="twitter:image" content="https://kwy404.github.io/doodleduo/og.png?v=22f0268ed9">
+<meta name="twitter:image:alt" content="doodleduo: a steamed bathroom mirror with a doodle, and two rubber ducks in a tub">
+<link rel="icon" href="favicon.svg?v=22f0268ed9" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css?v=22f0268ed9">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<link rel="stylesheet" href="site.css?v=22f0268ed9">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="site.js?v=22f0268ed9"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://kwy404.github.io/doodleduo/#app","name":"doodleduo","url":"https://kwy404.github.io/doodleduo/","description":"Draw together on an endless online whiteboard with up to four friends. Chat, voice, camera and screen sharing, peer to peer. No account, six words to join.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebRTC","softwareVersion":"0.2.0","inLanguage":["en","pt-BR","es","ja"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://kwy404.github.io/doodleduo/og.png?v=22f0268ed9","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"},"sameAs":["https://github.com/kwy404/doodleduo"]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and open source under the MIT license. No ads, no tracking."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. You open the app, press Invite friends and share six words. Nobody signs up, and there is no password to lose."}},{"@type":"Question","name":"How many people can join?","acceptedAnswer":{"@type":"Answer","text":"Up to five on one board, you included. Anyone already on the board can invite the next person with new words."}},{"@type":"Question","name":"What happens when everyone closes the board?","acceptedAnswer":{"@type":"Answer","text":"Each person keeps their copy in their browser. Next time, open the board: friends you drew with find each other again on their own, and the copies merge back into one."}},{"@type":"Question","name":"Do I have to invite my friends again?","acceptedAnswer":{"@type":"Answer","text":"No. After the first time, friends you drew with on a board are remembered on your devices. When you both open that board you reconnect without a new invite. Forget a friend in the settings to stop that."}},{"@type":"Question","name":"Why did a connection fail?","acceptedAnswer":{"@type":"Answer","text":"Some networks block direct connections. The app checks at start whether a public STUN server answers and explains what it finds. On strict networks you can add your own TURN server in the settings; none is built in."}},{"@type":"Question","name":"How good is the noise suppression?","acceptedAnswer":{"@type":"Answer","text":"Strong mode runs the browser filters plus our own suppressor, which removes fans, hum and keyboard clicks while keeping your voice. You can test it on yourself in the settings."}},{"@type":"Question","name":"Can I keep a copy of a board?","acceptedAnswer":{"@type":"Answer","text":"Export a PNG, an SVG or a board file. Opening a board file of a board you already have merges the two."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Two fingers pan and pinch, a long press opens the menu, and you can install it to the home screen. It opens offline."}}]}]}</script>
 </head>
-<body class="antialiased">
-<a class="skip" href="#story">Skip to the story</a>
-
-<header class="nav" v-data="{ open: false }" @keydown.escape="open = false">
-  <div class="nav-row">
-    <a href="./" class="brand"><img src="assets/head-dark.svg" width="34" height="34" alt=""><span>doodleduo</span></a>
-    <nav class="nav-links" :class="{ 'is-open': open }" aria-label="Main">
-      <a href="#page-words" @click="open = false">Six words</a>
-      <a href="#page-talk" @click="open = false">Talk</a>
-      <a href="#page-merge" @click="open = false">Same board</a>
-      <a href="#page-private" @click="open = false">Privacy</a>
-      <a href="#page-faq" @click="open = false">FAQ</a>
-    </nav>
-    <div class="nav-end">
-      <button type="button" class="btn btn-ghost btn-square btn-sm theme-btn" v-theme-toggle aria-label="Switch between dark and light" title="Dark or light"><svg class="ic ic-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="ic ic-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></button>
-      <a href="app/" class="btn btn-primary btn-sm">Open the app</a>
-      <button type="button" class="btn btn-ghost btn-square btn-sm menu-btn" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
-    </div>
-  </div>
-</header>
-
-<main>
-  <!-- The hero is the slate itself: draw on it right away. -->
-  <section class="slate" id="slate" aria-labelledby="slate-title" v-data="{}">
-    <canvas id="slate-canvas" class="slate-canvas" aria-label="A chalkboard you can draw on with a mouse, a finger or a pen" v-ignore></canvas>
-    <h1 id="slate-title" class="sr-only">doodleduo: draw together on one endless slate</h1>
-    <svg class="chalk-title" viewBox="0 0 1200 330" aria-hidden="true" focusable="false">
-      <text class="ct ct-1" x="600" y="140" text-anchor="middle">Draw together</text>
-      <text class="ct ct-2" x="600" y="270" text-anchor="middle">on one endless slate</text>
-      <path class="ct-line" d="M330 300 C470 284 700 312 870 292"/>
-    </svg>
-    <p class="slate-lead">A whiteboard for you and up to four friends, with chat, voice, camera bubbles and screen sharing. Six words, a QR code or a link to connect. No account, no server in the middle.</p>
-    <div class="slate-ducks" aria-hidden="true">
-      <img class="walker walker-mabel" id="walker-mabel" src="assets/mabel.svg" width="330" height="320" alt="">
-      <img class="walker walker-otto" id="walker-otto" src="assets/otto.svg" width="330" height="320" alt="">
-    </div>
-    <div class="bot bot-mabel" id="bot-mabel" aria-hidden="true" v-ignore><svg viewBox="0 0 16 22"><path d="M1 1 L1 18 L5.6 14 L9 21 L11.8 19.8 L8.6 13 L14.8 12.8 Z"/></svg><b>Mabel</b></div>
-    <div class="bot bot-otto" id="bot-otto" aria-hidden="true" v-ignore><svg viewBox="0 0 16 22"><path d="M1 1 L1 18 L5.6 14 L9 21 L11.8 19.8 L8.6 13 L14.8 12.8 Z"/></svg><b>Otto</b></div>
-    <div class="slate-tools">
-      <div class="chips" role="radiogroup" aria-label="Chalk color">
-        <button v-for="c in SLATE.colors" :key="c" type="button" class="chip" role="radio" :aria-checked="SLATE.color === c ? 'true' : 'false'" :aria-label="'Chalk ' + c" :style="{ '--c': c }" @click="SLATE.color = c"></button>
-      </div>
-      <span class="slate-hint" v-text="SLATE.count ? SLATE.count + (SLATE.count === 1 ? ' line' : ' lines') + ' on the slate. Mabel and Otto join in.' : 'Go ahead, draw anywhere on this slate.'">Go ahead, draw anywhere on this slate.</span>
-      <button type="button" class="btn btn-ghost btn-sm" @click="slateClear()"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-eraser"/></svg>Wipe</button>
-    </div>
-    <div class="slate-cta">
-      <a href="app/" class="btn btn-primary btn-lg"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-pen"/></svg>Start a board</a>
-      <a href="#story" class="btn btn-ghost btn-lg">Turn the page</a>
-    </div>
-  </section>
-
-  <!-- The story: notebook pages that turn as you scroll. -->
-  <div class="story" id="story">
-    <article class="page" id="page-words">
-      <div class="page-inner">
-        <p class="page-n">page 1</p>
-        <h2>Six words. That is the whole sign up.</h2>
-        <p class="sub">Press Invite friends and doodleduo writes six words on a note. Read them to a friend, let their phone camera scan the code, or send the link. All three carry the same six words.</p>
-        <div class="tearpad" id="tearpad">
-          <div class="pad-under" aria-hidden="true">
-            <svg class="pad-check" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg>
-            <p>Your friend reads six new words back to you. If they match, nobody is in between.</p>
-          </div>
-          <button type="button" class="tearnote" id="tearnote" aria-label="Six example pairing words on a sticky note. Tear it off.">
-            <span class="perf" aria-hidden="true"></span>
-            <ol class="note-words">
-              <li>maple</li><li>river</li><li>quiet</li><li>orbit</li><li>lemon</li><li>tiger</li>
-            </ol>
-            <span class="note-link">.../app/#join=maple-river-quiet-orbit-lemon-tiger</span>
-            <span class="note-foot">works once, for ten minutes</span>
-          </button>
-        </div>
-        <ol class="hand-steps">
-          <li><b>1.</b> You get six words, a QR code and a link to copy.</li>
-          <li><b>2.</b> Your friend types the words, scans the code or opens the link.</li>
-          <li><b>3.</b> They read six words back and you are drawing together.</li>
-        </ol>
-      </div>
-    </article>
-
-    <article class="page" id="page-talk">
-      <div class="page-inner">
-        <p class="page-n">page 2</p>
-        <h2>Talk while you draw.</h2>
-        <p class="sub">A chat with replies and reactions, a voice call with strong noise suppression, small camera bubbles that float next to each cursor, and screen sharing. Mute, turn the camera off or pick another mic or camera at any time. All of it straight between you.</p>
-        <div class="talk-demo" aria-hidden="true">
-          <div class="talk-slate">
-            <svg class="talk-lines" viewBox="0 0 600 260"><path class="draw-on" d="M40 200 C120 80 200 220 290 120 S440 60 560 150"/><path class="draw-on" style="--d:.5s" d="M380 210 c14 -20 36 -20 40 0 c4 -20 26 -20 40 0 c0 24 -40 42 -40 42 s-40 -18 -40 -42"/></svg>
-            <div class="talk-cursor tc-a"><svg viewBox="0 0 16 22"><path d="M1 1 L1 18 L5.6 14 L9 21 L11.8 19.8 L8.6 13 L14.8 12.8 Z"/></svg><b>Bia</b><span class="cam"><img src="assets/head-dark.svg" alt=""></span></div>
-            <div class="talk-cursor tc-b"><svg viewBox="0 0 16 22"><path d="M1 1 L1 18 L5.6 14 L9 21 L11.8 19.8 L8.6 13 L14.8 12.8 Z"/></svg><b>Caio</b><span class="cam cam-otto"><img src="assets/otto.svg" alt=""></span></div>
-          </div>
-          <div class="talk-chat">
-            <p class="bubble"><b>Bia</b>Who is drawing the tent?</p>
-            <p class="bubble bubble-reply"><span class="quote">Bia: Who is drawing the tent?</span><b>Caio</b>Me, give me a minute</p>
-            <p class="reacts"><span><svg class="ic"><use href="assets/icons.svg#i-heart"/></svg>2</span><span><svg class="ic"><use href="assets/icons.svg#i-laugh"/></svg>1</span></p>
-          </div>
-          <div class="talk-bar"><svg class="ic"><use href="assets/icons.svg#i-mic"/></svg><svg class="ic"><use href="assets/icons.svg#i-camera"/></svg><svg class="ic"><use href="assets/icons.svg#i-screen"/></svg><svg class="ic"><use href="assets/icons.svg#i-wave"/></svg><span>3 in the call</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="page" id="page-merge">
-      <div class="page-inner">
-        <p class="page-n">page 3</p>
-        <h2>Draw at once. It all lines up.</h2>
-        <p class="sub">Every person holds the whole board. Each change is a small message stamped with a logical clock, applied with the same rules everywhere, so two people moving the same note end up in the same place. Someone who joins late gets the full board, pictures and chat included.</p>
-        <figure class="scene">
-          <img class="only-dark" src="assets/art/late-joiner-dark.svg" width="640" height="400" alt="Someone who joins late receives the whole board from the people already drawing" loading="lazy">
-          <img class="only-light" src="assets/art/late-joiner.svg" width="640" height="400" alt="" loading="lazy">
-        </figure>
-      </div>
-    </article>
-
-    <article class="page" id="page-tools">
-      <div class="page-inner">
-        <p class="page-n">page 4</p>
-        <h2>Everything a slate needs.</h2>
-        <ul class="tools">
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-pen"/></svg><b>Pressure aware pen</b><span>Smooth lines. Mouse and fingers use your speed.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-highlighter"/></svg><b>Highlighter and eraser</b><span>The eraser lifts whole strokes and shapes.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg><b>Shapes, arrows, text</b><span>Rectangles, ellipses, lines and handwritten text.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-note"/></svg><b>Notes and pictures</b><span>Paste or drop a picture: compressed, sent to all.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-select"/></svg><b>Select, then right click</b><span>Copy, group, lock, recolor or reorder. Long press on touch.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-undo"/></svg><b>Undo that is yours</b><span>Never undoes what a friend just drew.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-pinch"/></svg><b>Endless, any screen</b><span>Two fingers pan and pinch on phones.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-export"/></svg><b>Boards you keep</b><span>Saved in your browser. PNG, SVG or a board file.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-install"/></svg><b>Install it</b><span>Opens offline. English and Portuguese.</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="page" id="page-private">
-      <div class="page-inner">
-        <p class="page-n">page 5</p>
-        <h2>No account. No server of ours.</h2>
-        <ul class="ticks">
-          <li>Drawings, chat, voice and video travel over encrypted WebRTC connections, directly between the people on the board.</li>
-          <li>To find each other, devices meet on public MQTT brokers. They only see a random topic and data sealed with a key made from your six words.</li>
-          <li>In an invite link the words sit after the #, a part of the address the browser never sends to any server.</li>
-          <li>The confirmation words come from the encryption keys of the connection itself. Someone in the middle would change them.</li>
-          <li>Boards and chat are stored in your browser and nowhere else.</li>
-        </ul>
-        <figure class="scene">
-          <img class="only-dark" src="assets/art/local-dark.svg" width="640" height="400" alt="Boards stay in this browser and export as PNG, SVG or a board file" loading="lazy">
-          <img class="only-light" src="assets/art/local.svg" width="640" height="400" alt="" loading="lazy">
-        </figure>
-      </div>
-    </article>
-
-    <article class="page" id="page-faq">
-      <div class="page-inner">
-        <p class="page-n">page 6</p>
-        <h2>Good questions</h2>
-        <div class="faq">
-          <details><summary>Is it free?</summary><p>Yes, and open source under the MIT license. No ads, no tracking.</p></details>
-          <details><summary>How many people can join?</summary><p>Up to five on one board, you included. Anyone already on the board can invite the next person with new words.</p></details>
-          <details><summary>What happens when everyone closes the board?</summary><p>Each person keeps their copy in their browser. Next time, invite each other again and the copies merge back into one.</p></details>
-          <details><summary>Why did a connection fail?</summary><p>Some networks block direct connections. The app checks at start whether a public STUN server answers and explains what it finds. On strict networks you can add your own TURN server in the settings; none is built in.</p></details>
-          <details><summary>How good is the noise suppression?</summary><p>Strong mode runs the browser filters plus our own suppressor, which removes fans, hum and keyboard clicks while keeping your voice. You can test it on yourself in the settings.</p></details>
-          <details><summary>Can I keep a copy of a board?</summary><p>Export a PNG, an SVG or a board file. Opening a board file of a board you already have merges the two.</p></details>
-        </div>
-      </div>
-    </article>
-
-    <article class="page page-last" id="page-end">
-      <div class="page-inner">
-        <img class="only-dark end-art" src="assets/mascot-dark.svg" width="720" height="520" alt="Mabel and Otto, two ducks drawing on a night slate" loading="lazy">
-        <img class="only-light end-art" src="assets/mascot.svg" width="720" height="520" alt="" loading="lazy">
-        <h2>Grab a friend and a slate.</h2>
-        <p class="sub">Open the app, press Invite friends, then read six words out loud or send the link.</p>
-        <a href="app/" class="btn btn-primary btn-lg">Start a board</a>
-      </div>
-    </article>
-  </div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-boards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10.5L20 6v11.5H7z"/><path d="M4 7v13.5h12"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.6-7.5 10-7.5 10z"/></symbol><symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5l7.3-9.3a2 2 0 0 1 3 .1l.9 1a2 2 0 0 1-.1 2.8l-8.6 7.9z"/><path d="M8.5 14.5L6 17l1 1h3l1-1"/><path d="M4 21h9" opacity=".6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></symbol><symbol id="i-laugh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 13.5c1 2 2.4 3 4 3s3-1 4-3z"/><path d="M8.5 9.5l1.5-1M15.5 9.5l-1.5-1"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a3.6 3.6 0 0 0 5.1 0l3.1-3.1a3.6 3.6 0 0 0-5.1-5.1l-1.2 1.2"/><path d="M13.5 10.5a3.6 3.6 0 0 0-5.1 0l-3.1 3.1a3.6 3.6 0 0 0 5.1 5.1l1.2-1.2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol><symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v10.5L13.5 20H5z"/><path d="M13.5 20v-5.5H19"/><path d="M8 9h7M8 12.5h4" opacity=".6"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.4L15.6 5.2a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.4 18.8z"/><path d="M13.6 7.2l3.2 3.2"/></symbol><symbol id="i-pinch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l-3 3M17 7l3-3"/><path d="M4 15v5h5M20 9V4h-5"/><circle cx="12" cy="12" r="2.2"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h2M19.5 14v2"/></symbol><symbol id="i-rect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2.5"/></symbol><symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/><path d="M12 13V7.5M9.5 10L12 7.5 14.5 10"/></symbol><symbol id="i-select" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4l12.5 6.8-5.6 1.5-2.6 5.4z"/><path d="M12.4 12.3l4.6 4.6"/></symbol><symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol><symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></symbol><symbol id="i-words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7.5" height="5.5" rx="1.6"/><rect x="13.5" y="5" width="7.5" height="5.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="5.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="5.5" rx="1.6"/></symbol></defs></svg>
+<a class="bt-skip" href="#main">Skip to the content</a>
+<div class="bt-wall">
+<header class="bt-head" :class="{ 'is-scrolled': UI.scrolled }">
+<div class="bt-head-in">
+<a class="bt-brand" href="./" aria-label="doodleduo home"><svg viewBox="58 8 134 88" aria-hidden="true" focusable="false"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 52 C66 18 142 14 148 50 C130 44 92 42 70 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <path d="M68 54 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q4 4 8 -2" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="92" cy="34" r="4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="114" cy="28" r="3.4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="130" cy="38" r="3.8" style="fill:var(--porcelain);stroke:none;opacity:.85"/><g transform="rotate(-24 150 150)"><rect x="132" y="140" width="46" height="13" rx="4" style="fill:var(--pink);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M178 141 l11 6 l-11 6 z" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M140 146 h26" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8"/></g></g></svg><span>doodleduo</span></a>
+<nav class="bt-nav" id="site-nav" aria-label="Main" :class="{ 'is-open': UI.open }"><a href="#words" @click="closeMenus()">Six words</a><a href="#talk" @click="closeMenus()">Talk</a><a href="#merge" @click="closeMenus()">Same board</a><a href="#tools" @click="closeMenus()">Tools</a><a href="#privacy" @click="closeMenus()">Privacy</a><a href="#faq" @click="closeMenus()">FAQ</a></nav>
+<div class="bt-head-end">
+<div class="bt-langs">
+<button type="button" class="bt-lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" :aria-expanded="UI.lang ? 'true' : 'false'" aria-controls="lang-list" aria-label="Language: English" @click="UI.lang = !UI.lang"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>EN</span></button>
+<ul class="bt-lang-list" id="lang-list" aria-label="Language" style="display:none" v-show="UI.lang"><li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li></ul>
+</div>
+<button type="button" class="bt-tap" aria-label="Switch between the night and the morning bathroom" title="Hot and cold tap" aria-pressed="false" :aria-pressed="UI.dark ? 'true' : 'false'" @click="toggleTheme()"><svg class="tap-svg" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g class="tap-turn"><path d="M32 6 C40 6 38 24 32 28 C26 24 24 6 32 6 Z M58 32 C58 40 40 38 36 32 C40 26 58 24 58 32 Z M32 58 C24 58 26 40 32 36 C38 40 40 58 32 58 Z M6 32 C6 24 24 26 28 32 C24 38 6 40 6 32 Z" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;"/>
+    <circle cx="32" cy="32" r="8" style="fill:var(--chrome2);stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="32" cy="32" r="3" style="fill:var(--line);stroke:none;"/></g>
+    <path d="M32 6 C40 6 38 24 32 28" style="fill:none;stroke:var(--aqua);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;"/>
+  </svg></button>
+<button type="button" class="bt-iconbtn bt-menu-btn" id="menu-btn" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" :aria-expanded="UI.open ? 'true' : 'false'" @click="UI.open = !UI.open"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+</div></div></header>
+<main id="main">
+<section class="bt-hero" aria-labelledby="hero-title"><div class="bt-wrap">
+<div class="bt-mirror"><div class="bt-glass bt-hero-glass" id="hero-glass" role="group" aria-label="A steamed up mirror. Move the pointer over it to wipe the steam away and draw.">
+<div class="bt-room" role="img" aria-label="Mabel and Otto, two rubber ducks in a clawfoot tub, in front of a window"><svg class="room-svg" viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(70 40)">
+      <rect x="0" y="0" width="150" height="190" rx="75" style="fill:var(--sky2);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <clipPath id="rwin"><rect x="2" y="2" width="146" height="186" rx="73"/></clipPath>
+      <g clip-path="url(#rwin)">
+        <rect x="0" y="0" width="150" height="190" style="fill:var(--sky1);stroke:none;"/>
+        <circle cx="104" cy="62" r="24" style="fill:var(--sun);stroke:none;"/><g style="fill:#ffffff;stroke:none;"><ellipse cx="46" cy="104" rx="30" ry="11"/><ellipse cx="68" cy="96" rx="22" ry="12"/><ellipse cx="108" cy="140" rx="30" ry="10"/></g>
+      </g>
+      <path d="M75 0 V190 M0 100 H150" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+      <path d="M-10 190 H160" style="fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/>
+      <rect x="-12" y="188" width="174" height="14" rx="6" style="fill:var(--porcelain);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+      <g transform="translate(18 150)"><path d="M0 38 h34 l-5 -30 h-24 z" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M17 8 C6 -6 -4 -2 -2 10 M17 8 C28 -8 40 -2 36 12 M17 8 C16 -10 20 -22 28 -26 M17 8 C10 -8 4 -18 -2 -20" style="fill:none;stroke:var(--leaf-d);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><path d="M-2 10 C-6 -2 4 -6 12 4 Z M36 12 C42 0 32 -8 24 2 Z M28 -26 C36 -22 38 -10 26 -8 Z M-2 -20 C6 -26 14 -18 8 -10 Z" style="fill:var(--leaf);stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;"/></g>
+    </g>
+    <g transform="translate(300 250)">
+      <path d="M0 40 h92 v14 h-92 z" style="fill:var(--wood);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M10 54 v62 M82 54 v62" style="fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;"/><path d="M10 90 H82" style="fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/>
+      <rect x="6" y="14" width="80" height="28" rx="9" style="fill:var(--towel);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="14" y="0" width="64" height="20" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M22 28 H70" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.6"/>
+    </g><g transform="translate(260 140)">
+      <g transform="translate(86 -2)"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 52 C66 18 142 14 148 50 C130 44 92 42 70 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <path d="M68 54 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q4 4 8 -2" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="92" cy="34" r="4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="114" cy="28" r="3.4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="130" cy="38" r="3.8" style="fill:var(--porcelain);stroke:none;opacity:.85"/><g transform="rotate(-24 150 150)"><rect x="132" y="140" width="46" height="13" rx="4" style="fill:var(--pink);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M178 141 l11 6 l-11 6 z" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M140 146 h26" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8"/></g></g></g>
+      <g transform="translate(236 8) scale(.9)"><g class="" transform="translate(200 0) scale(-1 1)">
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;"/>
+         <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--aqua);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+         <circle cx="96" cy="36" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="127" cy="37" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="96" cy="36" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><circle cx="127" cy="37" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><g transform="rotate(14 148 152)"><rect x="132" y="138" width="38" height="24" rx="9" style="fill:var(--aqua);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="144" cy="146" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="155" cy="152" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="148" cy="157" r="2" style="fill:var(--line);stroke:none;opacity:.55"/></g></g></g>
+      <path d="M-34 170 C-34 170 -26 262 60 282 H362 C448 262 456 170 456 170 Z" style="fill:var(--porcelain);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <path d="M-4 196 C0 226 24 258 64 264" style="fill:none;stroke:var(--aqua);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.35"/>
+      <rect x="-52" y="152" width="526" height="30" rx="15" style="fill:var(--porcelain);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <path d="M-30 164 H220" style="fill:none;stroke:var(--chrome2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+      <path d="M26 282 c-8 8 -12 16 -4 22 c8 4 18 -2 26 -8 M338 282 c-8 8 -12 16 -4 22 c8 4 18 -2 26 -8 M52 282 v10 M364 282 v10" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+      <g style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"><path d="M418 152 V70 C418 52 392 52 392 70 V84" style="fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;"/><path d="M418 152 V70 C418 52 392 52 392 70 V84" style="fill:none;stroke:var(--chrome1);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><rect x="380" y="82" width="26" height="14" rx="4"/></g>
+      <circle cx="26" cy="150" r="26" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="58" cy="138" r="18" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="96" cy="152" r="14" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="-8" cy="144" r="18" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="300" cy="150" r="22" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="332" cy="140" r="16" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="270" cy="146" r="12" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="148" cy="150" r="10" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+</g><g opacity="0.7"><circle cx="60" cy="300" r="5" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="60" cy="300" r="5" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M57.25 299.25 A3.1 3.1 0 0 1 59.5 297" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.7"><circle cx="120" cy="340" r="4" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="120" cy="340" r="4" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M117.8 339.4 A2.48 2.48 0 0 1 119.6 337.6" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.7"><circle cx="220" cy="330" r="6" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="220" cy="330" r="6" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M216.7 329.1 A3.7199999999999998 3.7199999999999998 0 0 1 219.4 326.4" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g></svg></div>
+<canvas class="bt-fog" id="hero-fog" aria-hidden="true"></canvas>
+<div class="bt-bubbles" aria-hidden="true"><i style="--x:8%;--s:12px;--d:0s;--t:17s"></i><i style="--x:24%;--s:18px;--d:3s;--t:15s"></i><i style="--x:46%;--s:10px;--d:6s;--t:20s"></i><i style="--x:62%;--s:20px;--d:2s;--t:14s"></i><i style="--x:78%;--s:14px;--d:5s;--t:18s"></i><i style="--x:90%;--s:22px;--d:8s;--t:16s"></i><i style="--x:36%;--s:16px;--d:9s;--t:13s"></i><i style="--x:70%;--s:12px;--d:11s;--t:15s"></i></div>
+<div class="bt-copy">
+<p class="bt-eyebrow">A whiteboard for you and up to four friends</p>
+<h1 class="bt-h1" id="hero-title">Draw together on one endless board</h1>
+<p class="bt-lead">Chat, voice, camera bubbles and screen sharing, all on the same board. Six words, a QR code or a link to connect. No account, no server in the middle.</p>
+<div class="bt-cta"><a class="bt-btn" href="app/"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Start a board</a><a class="bt-btn bt-btn-ghost" href="#words">See how it works</a></div>
+<div class="bt-tools">
+<div class="bt-seg" role="radiogroup" aria-label="A steamed up mirror. Move the pointer over it to wipe the steam away and draw." @keydown="radioKey($event)"><button type="button" role="radio" aria-checked="true" tabindex="0" :aria-checked="UI.brush === 'finger' ? 'true' : 'false'" :tabindex="UI.brush === 'finger' ? 0 : -1" @click="UI.brush = 'finger'">Finger</button><button type="button" role="radio" aria-checked="false" tabindex="-1" :aria-checked="UI.brush === 'palm' ? 'true' : 'false'" :tabindex="UI.brush === 'palm' ? 0 : -1" @click="UI.brush = 'palm'">Palm</button><button type="button" role="radio" aria-checked="false" tabindex="-1" :aria-checked="UI.brush === 'sponge' ? 'true' : 'false'" :tabindex="UI.brush === 'sponge' ? 0 : -1" @click="UI.brush = 'sponge'">Sponge</button></div>
+<button type="button" class="bt-btn bt-btn-ghost bt-btn-sm" @click="refogHero()">Fog it up again</button>
+<span class="bt-hint"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg><span>Wipe the mirror with your finger</span></span>
+<span class="bt-clear" aria-hidden="true"><span v-text="UI.clear">0</span>% clear</span>
+</div>
+</div>
+</div></div>
+</div></section>
+<section class="bt-sec bt-rise" id="words" aria-labelledby="words-title"><div class="bt-wrap">
+<div class="bt-sec-head"><p class="bt-kicker">Join</p><h2 class="bt-h2" id="words-title">Six words. That is the whole sign up.</h2><p class="bt-sub">Press Invite friends and doodleduo writes six words on a mirror. Read them to a friend, let their phone camera scan the code, or send the link. All three carry the same six words.</p></div>
+<div class="bt-words-grid">
+<figure class="bt-mini"><div class="bt-mirror"><div class="bt-glass bt-words-glass" id="words-glass" role="group" aria-label="A small steamed mirror with six words written in the steam">
+<div><ol class="bt-wordlist" lang="en"><li>lamp</li><li>otter</li><li>river</li><li>cloud</li><li>pepper</li><li>violin</li></ol><p class="bt-link-note">works once, for ten minutes</p></div>
+<canvas class="bt-fog" id="words-fog" aria-hidden="true"></canvas>
+</div></div>
+<figcaption><button type="button" class="bt-btn bt-btn-ghost bt-btn-sm" aria-pressed="false" :aria-pressed="UI.wordsClear ? 'true' : 'false'" @click="toggleWords()"><span v-show="!UI.wordsClear">Wipe the mirror</span><span style="display:none" v-show="UI.wordsClear">Fog it up</span></button></figcaption></figure>
+<ul class="bt-ways"><li class="bt-card"><span class="bt-way-ic"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-words"/></svg></span><h3>Type them</h3><p>Press Join and type the six words. Four letters of each word are enough.</p></li><li class="bt-card"><span class="bt-way-ic"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-qr"/></svg></span><h3>Scan the code</h3><p>Point a phone camera at the QR code and the app opens on your board.</p></li><li class="bt-card"><span class="bt-way-ic"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span><h3>Open the link</h3><p>The words ride in the part of the address after the #, which no server ever receives.</p></li></ul>
+</div>
+<div class="bt-card bt-ok" role="note"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><h3>Then you are in. Nothing to confirm.</h3><p>The words seal the handshake, so only someone who has them can join. There are no words to read back and nobody has to approve. Next time, friends you drew with find each other again by themselves.</p></div>
+</div></section>
+<section class="bt-sec bt-rise" id="talk" aria-labelledby="talk-title"><div class="bt-wrap"><div class="bt-talk">
+<div><p class="bt-kicker">Talk</p><h2 class="bt-h2" id="talk-title">Talk while you draw.</h2><p class="bt-sub">A chat with replies and reactions, a voice call with strong noise suppression, small camera bubbles that float next to each cursor, and screen sharing. Mute, turn the camera off or pick another mic or camera at any time. All of it straight between you.</p>
+<ul class="bt-points"><li>Chat with replies and reactions</li><li>Voice with strong noise suppression</li><li>Camera bubbles by each cursor</li><li>Screen sharing</li></ul></div>
+<div class="bt-card bt-panel" role="group" aria-label="Chat, camera bubbles and a call bar over a doodle on a shared board">
+<div class="bt-doodle"><svg class="bt-draw" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 118 V76 L80 42 L120 76 V118 Z M68 118 V92 H92 V118"/><path pathLength="1" d="M196 118 C150 96 170 70 196 90 C222 70 242 96 196 118 Z"/><path pathLength="1" d="M30 140 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0"/></svg><div class="bt-cursor bt-cur-a"><svg viewBox="0 0 18 26" aria-hidden="true" focusable="false"><path d="M2 2 L2 20 L7 15 L12 24 L15 22.5 L10 13 L17 13 Z"/></svg><b>Ana</b><span class="bt-cam"><svg viewBox="58 8 134 88" aria-hidden="true" focusable="false"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 52 C66 18 142 14 148 50 C130 44 92 42 70 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <path d="M68 54 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q4 4 8 -2" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="92" cy="34" r="4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="114" cy="28" r="3.4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="130" cy="38" r="3.8" style="fill:var(--porcelain);stroke:none;opacity:.85"/><g transform="rotate(-24 150 150)"><rect x="132" y="140" width="46" height="13" rx="4" style="fill:var(--pink);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M178 141 l11 6 l-11 6 z" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M140 146 h26" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8"/></g></g></svg></span></div><div class="bt-cursor bt-cur-b"><svg viewBox="0 0 18 26" aria-hidden="true" focusable="false"><path d="M2 2 L2 20 L7 15 L12 24 L15 22.5 L10 13 L17 13 Z"/></svg><b>Bia</b><span class="bt-cam"><svg viewBox="58 8 134 88" aria-hidden="true" focusable="false"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;"/>
+         <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--aqua);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+         <circle cx="96" cy="36" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="127" cy="37" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="96" cy="36" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><circle cx="127" cy="37" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><g transform="rotate(14 148 152)"><rect x="132" y="138" width="38" height="24" rx="9" style="fill:var(--aqua);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="144" cy="146" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="155" cy="152" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="148" cy="157" r="2" style="fill:var(--line);stroke:none;opacity:.55"/></g></g></svg></span></div></div>
+<div class="bt-chat"><p class="bt-msg"><b>Ana</b>Who is drawing the tent?</p><p class="bt-msg bt-msg-r"><b>Bia</b><q>Who is drawing the tent?</q>Me, give me a minute</p></div>
+<ul class="bt-reacts" aria-hidden="true"><li><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>2</li><li><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-laugh"/></svg>1</li></ul>
+<div class="bt-callbar" aria-hidden="true"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-screen"/></svg><span>3 in the call</span></div>
+</div></div></div></section>
+<section class="bt-sec bt-rise" id="merge" aria-labelledby="merge-title"><div class="bt-wrap">
+<div class="bt-sec-head"><p class="bt-kicker">Same board</p><h2 class="bt-h2" id="merge-title">Draw at once. It all lines up.</h2><p class="bt-sub">Every person holds the whole board. Each change is a small message stamped with a logical clock, applied with the same rules everywhere, so two people moving the same note end up in the same place. Someone who joins late gets the full board, pictures and chat included.</p></div>
+<div class="bt-trio" role="group" aria-label="Three mirrors that show the same doodle: Ana, Bia, and Caio who joined late"><figure><div class="bt-mirror"><div class="bt-glass"><svg class="bt-strokes" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="p1" pathLength="1" d="M40 118 V76 L80 42 L120 76 V118 Z M68 118 V92 H92 V118"/><path class="p2" pathLength="1" d="M150 52 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M150 18 V8 M176 28 L184 20 M184 52 H194 M124 28 L116 20"/><path class="p3" pathLength="1" d="M196 118 C150 96 170 70 196 90 C222 70 242 96 196 118 Z"/><path class="p4" pathLength="1" d="M30 140 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0"/></svg></div></div><figcaption><i class="bt-who" style="--c:var(--pink)"></i>Ana</figcaption></figure><figure><div class="bt-mirror"><div class="bt-glass"><svg class="bt-strokes" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="p1" pathLength="1" d="M40 118 V76 L80 42 L120 76 V118 Z M68 118 V92 H92 V118"/><path class="p2" pathLength="1" d="M150 52 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M150 18 V8 M176 28 L184 20 M184 52 H194 M124 28 L116 20"/><path class="p3" pathLength="1" d="M196 118 C150 96 170 70 196 90 C222 70 242 96 196 118 Z"/><path class="p4" pathLength="1" d="M30 140 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0"/></svg></div></div><figcaption><i class="bt-who" style="--c:var(--aqua)"></i>Bia</figcaption></figure><figure><div class="bt-mirror"><div class="bt-glass bt-late"><svg class="bt-strokes" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="p1" pathLength="1" d="M40 118 V76 L80 42 L120 76 V118 Z M68 118 V92 H92 V118"/><path class="p2" pathLength="1" d="M150 52 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M150 18 V8 M176 28 L184 20 M184 52 H194 M124 28 L116 20"/><path class="p3" pathLength="1" d="M196 118 C150 96 170 70 196 90 C222 70 242 96 196 118 Z"/><path class="p4" pathLength="1" d="M30 140 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0"/></svg></div></div><figcaption><i class="bt-who" style="--c:var(--duck)"></i>Caio<small>joins late</small></figcaption></figure></div>
+<p class="bt-card bt-same"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>The same board on every screen</p>
+</div></section>
+<section class="bt-sec bt-rise" id="tools" aria-labelledby="tools-title"><div class="bt-wrap">
+<div class="bt-sec-head"><p class="bt-kicker">The shelf</p><h2 class="bt-h2" id="tools-title">Everything a board needs.</h2></div>
+<div class="bt-shelves"><div class="bt-shelf"><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="6" width="34" height="12" rx="5" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M57 18 V34 M57 12 H92 V22" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><rect x="44" y="34" width="26" height="14" rx="4" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><rect x="22" y="46" width="72" height="136" rx="22" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="34" y="82" width="48" height="62" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M32 62 q0 -8 8 -10" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-pen" x="48" y="101" width="24" height="24" style="color:var(--line)"/></svg><h3>Pressure aware pen</h3><p>Smooth lines. Mouse and fingers use your speed.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="52" width="88" height="22" rx="8" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="10" y="72" width="100" height="108" rx="22" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="24" y="96" width="72" height="56" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M20 90 q0 -8 8 -10" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-highlighter" x="48" y="112" width="24" height="24" style="color:var(--line)"/></svg><h3>Highlighter and eraser</h3><p>The eraser lifts whole strokes and shapes.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M30 40 H90 L98 170 H22 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="40" y="14" width="40" height="28" rx="6" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M22 170 H98 M26 178 H94" style="fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect x="34" y="78" width="52" height="62" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><use href="#i-rect" x="48" y="97" width="24" height="24" style="color:var(--line)"/></svg><h3>Shapes, arrows, text</h3><p>Rectangles, ellipses, lines and handwritten text.</p></div></div><div class="bt-shelf"><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="8" width="32" height="26" rx="6" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M48 34 H72 V52 C100 68 108 96 108 126 C108 160 90 182 60 182 C30 182 12 160 12 126 C12 96 20 68 48 52 Z" style="fill:var(--lilac);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="30" y="100" width="60" height="54" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M26 112 q2 -16 14 -26" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-note" x="48" y="115" width="24" height="24" style="color:var(--line)"/></svg><h3>Notes and pictures</h3><p>Paste or drop a picture: compressed, sent to all.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="6" width="34" height="12" rx="5" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M57 18 V34 M57 12 H92 V22" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><rect x="44" y="34" width="26" height="14" rx="4" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><rect x="22" y="46" width="72" height="136" rx="22" style="fill:var(--leaf);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="34" y="82" width="48" height="62" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M32 62 q0 -8 8 -10" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-select" x="48" y="101" width="24" height="24" style="color:var(--line)"/></svg><h3>Select, then right click</h3><p>Copy, group, lock, recolor or reorder. Long press on touch.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="52" width="88" height="22" rx="8" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="10" y="72" width="100" height="108" rx="22" style="fill:var(--towel);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="24" y="96" width="72" height="56" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M20 90 q0 -8 8 -10" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-undo" x="48" y="112" width="24" height="24" style="color:var(--line)"/></svg><h3>Undo that is yours</h3><p>Never undoes what a friend just drew.</p></div></div><div class="bt-shelf"><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M30 40 H90 L98 170 H22 Z" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="40" y="14" width="40" height="28" rx="6" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M22 170 H98 M26 178 H94" style="fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/><rect x="34" y="78" width="52" height="62" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><use href="#i-pinch" x="48" y="97" width="24" height="24" style="color:var(--line)"/></svg><h3>Endless, any screen</h3><p>Two fingers pan and pinch on phones.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="8" width="32" height="26" rx="6" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><path d="M48 34 H72 V52 C100 68 108 96 108 126 C108 160 90 182 60 182 C30 182 12 160 12 126 C12 96 20 68 48 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="30" y="100" width="60" height="54" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M26 112 q2 -16 14 -26" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-boards" x="48" y="115" width="24" height="24" style="color:var(--line)"/></svg><h3>Boards you keep</h3><p>Saved in your browser. PNG, SVG or a board file.</p></div><div class="bt-item"><svg class="bottle-svg" viewBox="0 0 120 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="6" width="34" height="12" rx="5" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M57 18 V34 M57 12 H92 V22" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/><rect x="44" y="34" width="26" height="14" rx="4" style="fill:var(--chrome1);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><rect x="22" y="46" width="72" height="136" rx="22" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><rect x="34" y="82" width="48" height="62" rx="9" style="fill:var(--porcelain);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M32 62 q0 -8 8 -10" style="fill:none;stroke:var(--porcelain);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/><use href="#i-install" x="48" y="101" width="24" height="24" style="color:var(--line)"/></svg><h3>Install it</h3><p>Opens offline. English, Portuguese, Spanish and Japanese.</p></div></div></div>
+</div></section>
+<section class="bt-sec bt-rise" id="privacy" aria-labelledby="privacy-title"><div class="bt-wrap">
+<div class="bt-sec-head"><p class="bt-kicker">Privacy</p><h2 class="bt-h2" id="privacy-title">No account. No server of ours.</h2></div>
+<div class="bt-door-grid"><div class="bt-door" role="img" aria-label="A bathroom door with an occupied sign: only the people you invite come in"><svg class="door-svg" viewBox="0 0 360 420" role="img" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="30" y="10" width="300" height="400" rx="16" style="fill:var(--wood);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <rect x="62" y="44" width="110" height="140" rx="10" style="fill:var(--wood);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:brightness(.92)"/><rect x="188" y="44" width="110" height="140" rx="10" style="fill:var(--wood);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:brightness(.92)"/>
+    <rect x="62" y="210" width="236" height="170" rx="10" style="fill:var(--wood);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:brightness(.92)"/>
+    <path d="M112 90 q12 -14 24 0 M224 90 q12 -14 24 0" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.3"/>
+    <circle cx="288" cy="214" r="22" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="288" cy="214" r="9" style="fill:var(--chrome2);stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;"/>
+    <rect x="270" y="244" width="36" height="44" rx="10" style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="288" cy="262" r="7" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;"/><rect x="285" y="262" width="6" height="16" rx="2" style="fill:var(--line);stroke:none;"/>
+    <g transform="translate(180 120)">
+      <path d="M0 -4 V-36" style="fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;"/>
+      <rect x="-86" y="-4" width="172" height="62" rx="14" style="fill:var(--pink-d);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <rect x="-78" y="4" width="156" height="46" rx="9" style="fill:none;stroke:var(--porcelain);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+      <text x="0" y="40" text-anchor="middle" style="font:700 28px 'Sono',monospace;letter-spacing:.06em;fill:var(--porcelain)">Occupied</text>
+    </g>
+  </svg></div>
+<ol class="bt-plates"><li class="bt-card"><span>Drawings, chat, voice and video travel over encrypted WebRTC connections, directly between the people on the board.</span></li><li class="bt-card"><span>To find each other, devices meet on public MQTT brokers. They only see a random topic and data sealed with a key made from your six words.</span></li><li class="bt-card"><span>In an invite link the words sit after the #, a part of the address the browser never sends to any server.</span></li><li class="bt-card"><span>Only a device that knows the six words can read or answer the handshake, so a stranger on the relay cannot join. There is nothing to type back and nobody to approve.</span></li><li class="bt-card"><span>Friends you drew with are remembered on your devices only, with a long random secret that travels inside the encrypted connection.</span></li><li class="bt-card"><span>Boards and chat are stored in your browser and nowhere else.</span></li></ol></div>
+</div></section>
+<section class="bt-sec bt-rise" id="faq" aria-labelledby="faq-title"><div class="bt-wrap">
+<div class="bt-sec-head"><p class="bt-kicker">The cabinet</p><h2 class="bt-h2" id="faq-title">Good questions</h2></div>
+<div class="bt-card bt-cabinet"><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-0" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-0" @click="open = !open"><span>Is it free?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0" style="display:none" v-show="open">Yes, and open source under the MIT license. No ads, no tracking.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-1" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-1" @click="open = !open"><span>Do I need an account?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" style="display:none" v-show="open">No. You open the app, press Invite friends and share six words. Nobody signs up, and there is no password to lose.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-2" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-2" @click="open = !open"><span>How many people can join?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" style="display:none" v-show="open">Up to five on one board, you included. Anyone already on the board can invite the next person with new words.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-3" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>What happens when everyone closes the board?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" style="display:none" v-show="open">Each person keeps their copy in their browser. Next time, open the board: friends you drew with find each other again on their own, and the copies merge back into one.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-4" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>Do I have to invite my friends again?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" style="display:none" v-show="open">No. After the first time, friends you drew with on a board are remembered on your devices. When you both open that board you reconnect without a new invite. Forget a friend in the settings to stop that.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-5" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-5" @click="open = !open"><span>Why did a connection fail?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" style="display:none" v-show="open">Some networks block direct connections. The app checks at start whether a public STUN server answers and explains what it finds. On strict networks you can add your own TURN server in the settings; none is built in.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-6" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>How good is the noise suppression?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" style="display:none" v-show="open">Strong mode runs the browser filters plus our own suppressor, which removes fans, hum and keyboard clicks while keeping your voice. You can test it on yourself in the settings.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-7" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>Can I keep a copy of a board?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7" style="display:none" v-show="open">Export a PNG, an SVG or a board file. Opening a board file of a board you already have merges the two.</p></div><div class="bt-drawer" v-data="{ open: false }" :class="{ 'is-open': open }"><h3><button type="button" class="bt-q" id="faq-q-8" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-8" @click="open = !open"><span>Does it work on a phone?</span><i class="bt-knob" aria-hidden="true"></i></button></h3><p class="bt-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8" style="display:none" v-show="open">Yes. Two fingers pan and pinch, a long press opens the menu, and you can install it to the home screen. It opens offline.</p></div></div>
+<noscript><style>.bt-a{display:block!important}</style></noscript>
+</div></section>
+<section class="bt-sec bt-end bt-rise" aria-labelledby="end-title"><div class="bt-wrap">
+<div role="img" aria-label="Mabel and Otto, two rubber ducks in a tub, waving"><svg class="pair-svg" viewBox="0 -20 600 360" role="img" xmlns="http://www.w3.org/2000/svg"><g transform="translate(60 20)">
+      <g transform="translate(86 -2)"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 52 C66 18 142 14 148 50 C130 44 92 42 70 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <path d="M68 54 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q4 4 8 -2" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="92" cy="34" r="4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="114" cy="28" r="3.4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="130" cy="38" r="3.8" style="fill:var(--porcelain);stroke:none;opacity:.85"/><g transform="rotate(-24 150 150)"><rect x="132" y="140" width="46" height="13" rx="4" style="fill:var(--pink);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M178 141 l11 6 l-11 6 z" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M140 146 h26" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8"/></g></g></g>
+      <g transform="translate(236 8) scale(.9)"><g class="" transform="translate(200 0) scale(-1 1)">
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;"/>
+         <path d="M70 44 C86 28 134 30 150 46" style="fill:none;stroke:var(--aqua);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+         <circle cx="96" cy="36" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="127" cy="37" r="13" style="fill:var(--aqua);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="96" cy="36" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><circle cx="127" cy="37" r="6.5" style="fill:var(--porcelain);stroke:none;opacity:.55"/><g transform="rotate(14 148 152)"><rect x="132" y="138" width="38" height="24" rx="9" style="fill:var(--aqua);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="144" cy="146" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="155" cy="152" r="2.4" style="fill:var(--line);stroke:none;opacity:.55"/><circle cx="148" cy="157" r="2" style="fill:var(--line);stroke:none;opacity:.55"/></g></g></g>
+      <path d="M-34 170 C-34 170 -26 262 60 282 H362 C448 262 456 170 456 170 Z" style="fill:var(--porcelain);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <path d="M-4 196 C0 226 24 258 64 264" style="fill:none;stroke:var(--aqua);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.35"/>
+      <rect x="-52" y="152" width="526" height="30" rx="15" style="fill:var(--porcelain);stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;"/>
+      <path d="M-30 164 H220" style="fill:none;stroke:var(--chrome2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+      <path d="M26 282 c-8 8 -12 16 -4 22 c8 4 18 -2 26 -8 M338 282 c-8 8 -12 16 -4 22 c8 4 18 -2 26 -8 M52 282 v10 M364 282 v10" style="fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"/>
+      <g style="fill:var(--chrome1);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"><path d="M418 152 V70 C418 52 392 52 392 70 V84" style="fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;"/><path d="M418 152 V70 C418 52 392 52 392 70 V84" style="fill:none;stroke:var(--chrome1);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;"/><rect x="380" y="82" width="26" height="14" rx="4"/></g>
+      <circle cx="26" cy="150" r="26" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="58" cy="138" r="18" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="96" cy="152" r="14" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="-8" cy="144" r="18" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="300" cy="150" r="22" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="332" cy="140" r="16" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="270" cy="146" r="12" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><circle cx="148" cy="150" r="10" style="fill:var(--foam);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+</g><g opacity="0.8"><circle cx="30" cy="250" r="7" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="30" cy="250" r="7" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M26.15 248.95 A4.34 4.34 0 0 1 29.3 245.8" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.8"><circle cx="560" cy="220" r="9" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="560" cy="220" r="9" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M555.05 218.65 A5.58 5.58 0 0 1 559.1 214.6" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.8"><circle cx="520" cy="150" r="6" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="520" cy="150" r="6" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M516.7 149.1 A3.7199999999999998 3.7199999999999998 0 0 1 519.4 146.4" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.8"><circle cx="90" cy="120" r="8" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="90" cy="120" r="8" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M85.6 118.8 A4.96 4.96 0 0 1 89.2 115.2" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g><g opacity="0.8"><circle cx="570" cy="90" r="5" style="fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"/><circle cx="570" cy="90" r="5" style="fill:var(--porcelain);stroke:none;opacity:.14"/><path d="M567.25 89.25 A3.1 3.1 0 0 1 569.5 87" style="fill:none;stroke:var(--porcelain);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9"/></g></svg></div>
+<h2 class="bt-h2" id="end-title">Grab a friend and a clean mirror.</h2><p class="bt-sub">Open the app, press Invite friends, then read six words out loud or send the link.</p>
+<a class="bt-btn" href="app/"><svg class="bt-ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Start a board</a>
+</div></section>
 </main>
-
-<footer class="foot">
-  <div class="foot-inner">
-    <a href="./" class="brand"><img src="assets/head-dark.svg" width="34" height="34" alt=""><span>doodleduo</span></a>
-    <p class="foot-about">An endless slate for you and your friends, peer to peer in the browser. <a href="app/">Open the app</a>.</p>
-    <h2 class="foot-title">More from kwy404</h2>
-    <ul class="foot-more">
-      <li><a href="https://kwy404.github.io/monsoon/">Monsoon</a></li>
-      <li><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a></li>
-      <li><a href="https://kwy404.github.io/kastor/">kastor</a></li>
-      <li><a href="https://kwy404.github.io/fontsketch/">fontsketch</a></li>
-      <li><a href="https://kwy404.github.io/filefinch/">filefinch</a></li>
-      <li><a href="https://kwy404.github.io/howlden/">howlden</a></li>
-      <li><a href="https://kwy404.github.io/installkite/">installkite</a></li>
-      <li><a href="https://kwy404.github.io/a11ymedic/">a11ymedic</a></li>
-      <li><a href="https://kwy404.github.io/cookieowl/">cookieowl</a></li>
-    </ul>
-    <p class="foot-line">Made by <a href="https://github.com/kwy404" rel="me noopener">Alexandre Kohler</a> <a class="foot-ic" href="https://github.com/kwy404" rel="me noopener" aria-label="Alexandre Kohler on GitHub"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a> <a class="foot-ic" href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener" aria-label="Alexandre Kohler on LinkedIn"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></p>
-    <p class="foot-line">Built with <a href="https://kwy404.github.io/monsoon/">Monsoon</a>. Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>. MIT licensed.</p>
-  </div>
-</footer>
+</div>
+<footer class="bt-floor"><div class="bt-wrap"><div class="bt-mat"><div class="bt-mat-in">
+<div class="bt-foot-about"><a class="bt-brand" href="./" aria-label="doodleduo home"><svg viewBox="58 8 134 88" aria-hidden="true" focusable="false"><g class="" >
+    <path d="M14 82 C30 86 40 92 48 100 C60 86 84 80 108 80 C142 80 164 102 164 128 C164 156 130 174 94 174 C52 174 26 154 26 124 C26 112 30 104 38 98 C28 96 18 90 14 82 Z" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M30 138 C44 160 76 168 108 164 C132 160 152 148 160 132" style="fill:none;stroke:var(--duck-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>
+    <path d="M58 98 C76 90 98 90 112 94" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.7"/>
+    <path d="M70 118 C84 104 118 106 128 124 C116 142 82 142 70 118 Z" style="fill:var(--duck-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M84 120 C96 114 108 116 114 124" style="fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4"/>
+    <circle cx="112" cy="58" r="40" style="fill:var(--duck);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M86 36 C92 28 104 24 114 26" style="fill:none;stroke:var(--porcelain);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75"/>
+    <path d="M146 56 C164 50 182 54 186 63 C184 74 164 77 146 72 Z" style="fill:var(--beak);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+    <path d="M148 65 C162 66 174 66 183 63" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"/>
+    <ellipse cx="136" cy="70" rx="8" ry="6" style="fill:var(--pink);stroke:none;opacity:.6"/>
+    <circle cx="128" cy="52" r="6.2" style="fill:var(--line);stroke:none;"/><circle cx="130" cy="50" r="2.1" style="fill:#ffffff;stroke:none;"/>
+    <path d="M70 52 C66 18 142 14 148 50 C130 44 92 42 70 52 Z" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <path d="M68 54 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q6 8 13 0 q4 4 8 -2" style="fill:var(--pink);stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;"/>
+         <circle cx="92" cy="34" r="4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="114" cy="28" r="3.4" style="fill:var(--porcelain);stroke:none;opacity:.85"/><circle cx="130" cy="38" r="3.8" style="fill:var(--porcelain);stroke:none;opacity:.85"/><g transform="rotate(-24 150 150)"><rect x="132" y="140" width="46" height="13" rx="4" style="fill:var(--pink);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M178 141 l11 6 l-11 6 z" style="fill:var(--pink-d);stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;"/><path d="M140 146 h26" style="fill:none;stroke:var(--porcelain);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8"/></g></g></svg><span>doodleduo</span></a><p>An endless board for you and your friends, peer to peer in the browser.</p></div>
+<div class="bt-foot-col"><h2>Product</h2><ul><li><a href="app/">Open the app</a></li><li><a href="https://github.com/kwy404/doodleduo/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/kwy404/doodleduo">Source code</a></li><li><a href="https://github.com/kwy404/doodleduo/issues">Report a problem</a></li><li><a href="https://github.com/kwy404/doodleduo/security">Security</a></li></ul></div>
+<div class="bt-foot-col"><h2>Languages</h2><ul><li><a href="./" hreflang="en" lang="en">English</a></li><li><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li></ul></div>
+<div class="bt-foot-col"><h2>More from kwy404</h2><ul><li><a href="https://kwy404.github.io/monsoon/">Monsoon</a></li><li><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a></li><li><a href="https://kwy404.github.io/vueleap/">vueleap</a></li><li><a href="https://kwy404.github.io/graphemely/">graphemely</a></li><li><a href="https://kwy404.github.io/glyphfox/">glyphfox</a></li></ul></div>
+</div></div>
+<p class="bt-foot-line">Made by <a href="https://github.com/kwy404">Alexandre Kohler</a> <span aria-hidden="true">·</span> <a href="https://github.com/kwy404">kwy404 on GitHub</a></p>
+<p class="bt-foot-line">Built with <a href="https://github.com/kwy404/monsoon">Monsoon</a> and <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a>. MIT licensed.</p>
+</div></footer>
 </body>
 </html>

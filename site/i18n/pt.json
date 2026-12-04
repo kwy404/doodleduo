@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "doodleduo: quadro branco online grátis para desenhar junto",
+    "description": "Desenhe junto num quadro branco online sem fim com até quatro amigos. Chat, voz, câmera e tela compartilhada, ponto a ponto. Sem conta, seis palavras para entrar.",
+    "ogAlt": "doodleduo: um espelho de banheiro embaçado com um rabisco e dois patinhos de borracha numa banheira",
+    "app": "doodleduo: desenhe junto"
+  },
+  "nav": {
+    "skip": "Pular para o conteúdo",
+    "home": "Início do doodleduo",
+    "main": "Principal",
+    "words": "Seis palavras",
+    "talk": "Conversa",
+    "merge": "Mesmo quadro",
+    "tools": "Ferramentas",
+    "privacy": "Privacidade",
+    "faq": "Perguntas",
+    "app": "Abrir o app",
+    "menu": "Menu",
+    "lang": "Idioma",
+    "theme": "Alternar entre o banheiro da noite e o da manhã",
+    "themeTitle": "Torneira quente e fria"
+  },
+  "hero": {
+    "eyebrow": "Um quadro branco para você e até quatro amigos",
+    "title": "Desenhem juntos num quadro sem fim",
+    "lead": "Chat, voz, bolhas de câmera e compartilhamento de tela, tudo no mesmo quadro. Seis palavras, um QR code ou um link para conectar. Sem conta, sem servidor no meio.",
+    "start": "Começar um quadro",
+    "story": "Veja como funciona",
+    "mirrorLabel": "Um espelho embaçado. Passe o ponteiro por cima para limpar o vapor e desenhar.",
+    "hint": "Limpe o espelho com o dedo",
+    "clear": "{n}% limpo",
+    "brush": "Pincel",
+    "finger": "Dedo",
+    "palm": "Palma",
+    "sponge": "Esponja",
+    "fogAgain": "Embaçar de novo",
+    "sceneAlt": "Mabel e Otto, dois patinhos de borracha numa banheira com pés, diante de uma janela"
+  },
+  "words": {
+    "eyebrow": "Entrar",
+    "title": "Seis palavras. É todo o cadastro.",
+    "sub": "Toque em Convidar amigos e o doodleduo escreve seis palavras num espelho. Leia para um amigo, deixe a câmera do celular ler o código ou envie o link. Os três levam as mesmas seis palavras.",
+    "mirrorLabel": "Um espelho pequeno e embaçado com seis palavras escritas no vapor",
+    "wipe": "Limpar o espelho",
+    "fog": "Embaçar",
+    "linkNote": "vale uma vez, por dez minutos",
+    "type": "Digite",
+    "typeText": "Toque em Entrar e digite as seis palavras. Quatro letras de cada palavra bastam.",
+    "scan": "Leia o código",
+    "scanText": "Aponte a câmera do celular para o QR code e o app abre no seu quadro.",
+    "link": "Abra o link",
+    "linkText": "As palavras vão na parte do endereço depois do #, que nenhum servidor recebe.",
+    "confirmTitle": "Pronto, você entrou. Nada a confirmar.",
+    "confirm": "As palavras lacram a conexão, então só entra quem as tem. Não há palavras para ler de volta e ninguém precisa aprovar. Da próxima vez, os amigos com quem você desenhou se encontram sozinhos."
+  },
+  "talk": {
+    "eyebrow": "Conversa",
+    "title": "Converse enquanto desenha.",
+    "sub": "Um chat com respostas e reações, uma chamada de voz com supressão de ruído forte, pequenas bolhas de câmera que flutuam ao lado de cada cursor e compartilhamento de tela. Silencie, desligue a câmera ou troque de microfone ou câmera quando quiser. Tudo direto entre vocês.",
+    "sceneAlt": "Chat, bolhas de câmera e uma barra de chamada sobre um rabisco num quadro compartilhado",
+    "q": "Quem vai desenhar a barraca?",
+    "a": "Eu, me dá um minuto",
+    "inCall": "{n} na chamada",
+    "points": "Chat com respostas e reações|Voz com supressão de ruído forte|Bolhas de câmera ao lado de cada cursor|Compartilhamento de tela"
+  },
+  "merge": {
+    "eyebrow": "Mesmo quadro",
+    "title": "Desenhem ao mesmo tempo. Tudo se encaixa.",
+    "sub": "Cada pessoa guarda o quadro inteiro. Cada mudança é uma pequena mensagem marcada com um relógio lógico e aplicada com as mesmas regras em todo lugar, então duas pessoas que movem a mesma nota terminam no mesmo ponto. Quem entra mais tarde recebe o quadro completo, com imagens e chat.",
+    "sceneAlt": "Três espelhos que mostram o mesmo rabisco: Ana, Bia e Caio, que entrou mais tarde",
+    "ana": "Ana",
+    "bia": "Bia",
+    "caio": "Caio",
+    "late": "entra mais tarde",
+    "same": "O mesmo quadro em todas as telas"
+  },
+  "tools": {
+    "eyebrow": "A prateleira",
+    "title": "Tudo o que um quadro precisa.",
+    "items": [
+      [
+        "Caneta sensível à pressão",
+        "Linhas suaves. Com mouse e dedos, vale a sua velocidade."
+      ],
+      [
+        "Marca-texto e borracha",
+        "A borracha tira traços e formas inteiros."
+      ],
+      [
+        "Formas, setas, texto",
+        "Retângulos, elipses, linhas e texto à mão."
+      ],
+      [
+        "Notas e imagens",
+        "Cole ou solte uma imagem: ela é comprimida e enviada a todos."
+      ],
+      [
+        "Selecione e clique com o direito",
+        "Copie, agrupe, trave, mude a cor ou a ordem. Toque longo no celular."
+      ],
+      [
+        "Desfazer que é só seu",
+        "Nunca desfaz o que um amigo acabou de desenhar."
+      ],
+      [
+        "Sem fim, em qualquer tela",
+        "Dois dedos movem e dão zoom no celular."
+      ],
+      [
+        "Quadros que ficam com você",
+        "Salvos no navegador. PNG, SVG ou um arquivo de quadro."
+      ],
+      [
+        "Instale",
+        "Abre offline. Inglês, português, espanhol e japonês."
+      ]
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacidade",
+    "title": "Sem conta. Sem servidor nosso.",
+    "occupied": "Ocupado",
+    "sceneAlt": "Uma porta de banheiro com a placa de ocupado: só entra quem você convida",
+    "points": [
+      "Desenhos, chat, voz e vídeo viajam por conexões WebRTC criptografadas, direto entre as pessoas do quadro.",
+      "Para se encontrarem, os dispositivos usam brokers MQTT públicos. Eles só veem um tópico aleatório e dados lacrados com uma chave feita das suas seis palavras.",
+      "Num link de convite as palavras ficam depois do #, uma parte do endereço que o navegador nunca envia a servidor nenhum.",
+      "Só um dispositivo que conhece as seis palavras consegue ler ou responder à conexão, então um estranho no relay não entra. Não há nada para digitar de volta e ninguém para aprovar.",
+      "Os amigos com quem você desenhou ficam lembrados só nos seus dispositivos, com um segredo longo e aleatório que viaja dentro da conexão criptografada.",
+      "Quadros e chat ficam guardados no seu navegador e em nenhum outro lugar."
+    ]
+  },
+  "faq": {
+    "eyebrow": "O armário",
+    "title": "Boas perguntas",
+    "items": [
+      [
+        "É grátis?",
+        "Sim, e de código aberto sob a licença MIT. Sem anúncios, sem rastreamento."
+      ],
+      [
+        "Preciso de uma conta?",
+        "Não. Você abre o app, toca em Convidar amigos e compartilha seis palavras. Ninguém se cadastra e não há senha para perder."
+      ],
+      [
+        "Quantas pessoas podem entrar?",
+        "Até cinco num quadro, você incluído. Quem já está no quadro pode convidar a próxima pessoa com palavras novas."
+      ],
+      [
+        "O que acontece quando todos fecham o quadro?",
+        "Cada pessoa guarda a sua cópia no navegador. Da próxima vez, abram o quadro: os amigos com quem você desenhou se encontram sozinhos e as cópias se juntam em uma só."
+      ],
+      [
+        "Preciso convidar meus amigos de novo?",
+        "Não. Depois da primeira vez, os amigos com quem você desenhou num quadro ficam lembrados nos seus dispositivos. Quando os dois abrem esse quadro, vocês reconectam sem novo convite. Esqueça um amigo nas configurações para parar isso."
+      ],
+      [
+        "Por que uma conexão falhou?",
+        "Algumas redes bloqueiam conexões diretas. O app verifica no início se um servidor STUN público responde e explica o que encontrou. Em redes rígidas você pode adicionar o seu próprio servidor TURN nas configurações; nenhum vem embutido."
+      ],
+      [
+        "Qual a qualidade da supressão de ruído?",
+        "O modo forte usa os filtros do navegador mais o nosso supressor, que remove ventilador, zumbido e cliques de teclado e mantém a sua voz. Você pode testar em si mesmo nas configurações."
+      ],
+      [
+        "Posso guardar uma cópia de um quadro?",
+        "Exporte um PNG, um SVG ou um arquivo de quadro. Abrir o arquivo de um quadro que você já tem junta os dois."
+      ],
+      [
+        "Funciona no celular?",
+        "Sim. Dois dedos movem e dão zoom, um toque longo abre o menu e dá para instalar na tela inicial. Abre offline."
+      ]
+    ]
+  },
+  "end": {
+    "title": "Chame um amigo e um espelho limpo.",
+    "sub": "Abra o app, toque em Convidar amigos e leia seis palavras em voz alta ou envie o link.",
+    "alt": "Mabel e Otto, dois patinhos de borracha numa banheira, acenando",
+    "cta": "Começar um quadro"
+  },
+  "foot": {
+    "about": "Um quadro sem fim para você e seus amigos, ponto a ponto no navegador.",
+    "product": "Produto",
+    "app": "Abrir o app",
+    "changelog": "Histórico de versões",
+    "source": "Código-fonte",
+    "issues": "Relatar um problema",
+    "security": "Segurança",
+    "more": "Mais de kwy404",
+    "languages": "Idiomas",
+    "madeBy": "Feito por",
+    "built": "Feito com {monsoon} e {voodoo}. Licença MIT.",
+    "github": "no GitHub"
+  },
+  "notFound": {
+    "title": "Página não encontrada: doodleduo",
+    "h1": "Nada desenhado aqui",
+    "text": "Esta página não está no espelho. O quadro está a um clique.",
+    "home": "Ir para o doodleduo"
+  },
+  "lang": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "ja": "日本語"
+  }
+}

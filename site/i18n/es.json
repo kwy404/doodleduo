@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "doodleduo: pizarra online gratis para dibujar juntos",
+    "description": "Dibuja junto a hasta cuatro amigos en una pizarra online sin fin. Chat, voz, cámara y pantalla compartida, de igual a igual. Sin cuenta, seis palabras para entrar.",
+    "ogAlt": "doodleduo: un espejo de baño empañado con un garabato y dos patitos de goma en una bañera",
+    "app": "doodleduo: dibujar juntos"
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "home": "Inicio de doodleduo",
+    "main": "Principal",
+    "words": "Seis palabras",
+    "talk": "Charla",
+    "merge": "Mismo tablero",
+    "tools": "Herramientas",
+    "privacy": "Privacidad",
+    "faq": "Preguntas",
+    "app": "Abrir la app",
+    "menu": "Menú",
+    "lang": "Idioma",
+    "theme": "Cambiar entre el baño de noche y el de la mañana",
+    "themeTitle": "Grifo de agua caliente y fría"
+  },
+  "hero": {
+    "eyebrow": "Una pizarra para ti y hasta cuatro amigos",
+    "title": "Dibujad juntos en un tablero sin fin",
+    "lead": "Chat, voz, burbujas de cámara y pantalla compartida, todo en el mismo tablero. Seis palabras, un código QR o un enlace para conectar. Sin cuenta, sin servidor en medio.",
+    "start": "Empezar un tablero",
+    "story": "Mira cómo funciona",
+    "mirrorLabel": "Un espejo empañado. Pasa el puntero por encima para quitar el vaho y dibujar.",
+    "hint": "Limpia el espejo con el dedo",
+    "clear": "{n}% limpio",
+    "brush": "Pincel",
+    "finger": "Dedo",
+    "palm": "Palma",
+    "sponge": "Esponja",
+    "fogAgain": "Volver a empañar",
+    "sceneAlt": "Mabel y Otto, dos patitos de goma en una bañera con patas, delante de una ventana"
+  },
+  "words": {
+    "eyebrow": "Entrar",
+    "title": "Seis palabras. Ese es todo el registro.",
+    "sub": "Pulsa Invitar amigos y doodleduo escribe seis palabras en un espejo. Léelas a un amigo, deja que la cámara de su móvil escanee el código o envía el enlace. Los tres llevan las mismas seis palabras.",
+    "mirrorLabel": "Un espejo pequeño y empañado con seis palabras escritas en el vaho",
+    "wipe": "Limpiar el espejo",
+    "fog": "Empañar",
+    "linkNote": "sirve una vez, durante diez minutos",
+    "type": "Escríbelas",
+    "typeText": "Pulsa Unirse y escribe las seis palabras. Bastan cuatro letras de cada una.",
+    "scan": "Escanea el código",
+    "scanText": "Apunta la cámara del móvil al código QR y la app se abre en tu tablero.",
+    "link": "Abre el enlace",
+    "linkText": "Las palabras viajan en la parte de la dirección que va después del #, que ningún servidor recibe.",
+    "confirmTitle": "Ya estás dentro. Nada que confirmar.",
+    "confirm": "Las palabras sellan la conexión, así que solo entra quien las tiene. No hay palabras que leer de vuelta y nadie tiene que aprobar. La próxima vez, los amigos con los que dibujaste se encuentran solos."
+  },
+  "talk": {
+    "eyebrow": "Charla",
+    "title": "Charla mientras dibujas.",
+    "sub": "Un chat con respuestas y reacciones, una llamada de voz con supresión de ruido fuerte, pequeñas burbujas de cámara que flotan junto a cada cursor y pantalla compartida. Silencia, apaga la cámara o elige otro micrófono o cámara cuando quieras. Todo directo entre vosotros.",
+    "sceneAlt": "Chat, burbujas de cámara y una barra de llamada sobre un garabato en un tablero compartido",
+    "q": "¿Quién dibuja la tienda de campaña?",
+    "a": "Yo, dame un minuto",
+    "inCall": "{n} en la llamada",
+    "points": "Chat con respuestas y reacciones|Voz con supresión de ruido fuerte|Burbujas de cámara junto a cada cursor|Pantalla compartida"
+  },
+  "merge": {
+    "eyebrow": "Mismo tablero",
+    "title": "Dibujad a la vez. Todo encaja.",
+    "sub": "Cada persona guarda el tablero entero. Cada cambio es un mensaje pequeño marcado con un reloj lógico y aplicado con las mismas reglas en todas partes, así que dos personas que mueven la misma nota acaban en el mismo sitio. Quien entra tarde recibe el tablero completo, con imágenes y chat.",
+    "sceneAlt": "Tres espejos que muestran el mismo garabato: Ana, Bia y Caio, que entró tarde",
+    "ana": "Ana",
+    "bia": "Bia",
+    "caio": "Caio",
+    "late": "entra tarde",
+    "same": "El mismo tablero en cada pantalla"
+  },
+  "tools": {
+    "eyebrow": "La estantería",
+    "title": "Todo lo que necesita un tablero.",
+    "items": [
+      [
+        "Lápiz sensible a la presión",
+        "Líneas suaves. Con ratón y dedos manda tu velocidad."
+      ],
+      [
+        "Resaltador y borrador",
+        "El borrador quita trazos y formas enteros."
+      ],
+      [
+        "Formas, flechas, texto",
+        "Rectángulos, elipses, líneas y texto a mano."
+      ],
+      [
+        "Notas e imágenes",
+        "Pega o suelta una imagen: se comprime y se envía a todos."
+      ],
+      [
+        "Selecciona y clic derecho",
+        "Copia, agrupa, bloquea, cambia el color o el orden. Pulsación larga en el móvil."
+      ],
+      [
+        "Deshacer que es solo tuyo",
+        "Nunca deshace lo que un amigo acaba de dibujar."
+      ],
+      [
+        "Sin fin, en cualquier pantalla",
+        "Dos dedos desplazan y hacen zoom en el móvil."
+      ],
+      [
+        "Tableros que te quedas",
+        "Guardados en tu navegador. PNG, SVG o un archivo de tablero."
+      ],
+      [
+        "Instálala",
+        "Se abre sin conexión. Inglés, portugués, español y japonés."
+      ]
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacidad",
+    "title": "Sin cuenta. Sin servidor nuestro.",
+    "occupied": "Ocupado",
+    "sceneAlt": "Una puerta de baño con el cartel de ocupado: solo entran las personas que invitas",
+    "points": [
+      "Los dibujos, el chat, la voz y el vídeo viajan por conexiones WebRTC cifradas, directamente entre las personas del tablero.",
+      "Para encontrarse, los dispositivos se citan en brokers MQTT públicos. Solo ven un tema al azar y datos sellados con una clave hecha con tus seis palabras.",
+      "En un enlace de invitación las palabras van después del #, una parte de la dirección que el navegador nunca envía a ningún servidor.",
+      "Solo un dispositivo que conoce las seis palabras puede leer o responder al saludo inicial, así que un extraño en el relay no entra. No hay nada que escribir de vuelta ni nadie que apruebe.",
+      "Los amigos con los que dibujaste se recuerdan solo en tus dispositivos, con un secreto largo y aleatorio que viaja dentro de la conexión cifrada.",
+      "Los tableros y el chat se guardan en tu navegador y en ningún otro sitio."
+    ]
+  },
+  "faq": {
+    "eyebrow": "El armario",
+    "title": "Buenas preguntas",
+    "items": [
+      [
+        "¿Es gratis?",
+        "Sí, y de código abierto con licencia MIT. Sin anuncios y sin rastreo."
+      ],
+      [
+        "¿Necesito una cuenta?",
+        "No. Abres la app, pulsas Invitar amigos y compartes seis palabras. Nadie se registra y no hay contraseña que perder."
+      ],
+      [
+        "¿Cuántas personas pueden unirse?",
+        "Hasta cinco en un tablero, tú incluido. Cualquiera que ya esté puede invitar a la siguiente persona con palabras nuevas."
+      ],
+      [
+        "¿Qué pasa cuando todos cierran el tablero?",
+        "Cada persona conserva su copia en su navegador. La próxima vez, abrid el tablero: los amigos con los que dibujaste se encuentran solos y las copias se unen en una."
+      ],
+      [
+        "¿Tengo que invitar otra vez a mis amigos?",
+        "No. Después de la primera vez, los amigos con los que dibujaste en un tablero se recuerdan en tus dispositivos. Cuando los dos abrís ese tablero os reconectáis sin una invitación nueva. Olvida a un amigo en los ajustes para evitarlo."
+      ],
+      [
+        "¿Por qué falló una conexión?",
+        "Algunas redes bloquean las conexiones directas. La app comprueba al empezar si responde un servidor STUN público y explica lo que encuentra. En redes estrictas puedes añadir tu propio servidor TURN en los ajustes; no trae ninguno."
+      ],
+      [
+        "¿Qué tal funciona la supresión de ruido?",
+        "El modo fuerte usa los filtros del navegador más nuestro supresor, que quita ventiladores, zumbidos y clics de teclado y deja tu voz. Puedes probarlo contigo mismo en los ajustes."
+      ],
+      [
+        "¿Puedo guardar una copia de un tablero?",
+        "Exporta un PNG, un SVG o un archivo de tablero. Abrir el archivo de un tablero que ya tienes une los dos."
+      ],
+      [
+        "¿Funciona en el móvil?",
+        "Sí. Dos dedos desplazan y hacen zoom, una pulsación larga abre el menú y puedes instalarla en la pantalla de inicio. Se abre sin conexión."
+      ]
+    ]
+  },
+  "end": {
+    "title": "Coge a un amigo y un espejo limpio.",
+    "sub": "Abre la app, pulsa Invitar amigos y lee seis palabras en voz alta o envía el enlace.",
+    "alt": "Mabel y Otto, dos patitos de goma en una bañera, saludando",
+    "cta": "Empezar un tablero"
+  },
+  "foot": {
+    "about": "Un tablero sin fin para ti y tus amigos, de igual a igual en el navegador.",
+    "product": "Producto",
+    "app": "Abrir la app",
+    "changelog": "Historial de cambios",
+    "source": "Código fuente",
+    "issues": "Informar de un problema",
+    "security": "Seguridad",
+    "more": "Más de kwy404",
+    "languages": "Idiomas",
+    "madeBy": "Hecho por",
+    "built": "Hecho con {monsoon} y {voodoo}. Licencia MIT.",
+    "github": "en GitHub"
+  },
+  "notFound": {
+    "title": "Página no encontrada: doodleduo",
+    "h1": "Aquí no hay nada dibujado",
+    "text": "Esta página no está en el espejo. El tablero está a un clic.",
+    "home": "Ir a doodleduo"
+  },
+  "lang": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "ja": "日本語"
+  }
+}

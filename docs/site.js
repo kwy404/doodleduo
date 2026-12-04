@@ -1,296 +1,353 @@
 // Interactive parts of the doodleduo site, built with Voodoo.js. Voodoo is loaded with
-// data-manual: this module publishes the slate store and its actions on V.config.globals, then
-// calls V.start(). The page declares the rest in HTML (v-data, v-for, @click, v-theme-toggle).
-//   - the first screen is a chalkboard: draw on it with the same smoothing as the app, while
-//     Mabel and Otto walk in and doodle next to your lines;
-//   - the story below is a notebook: pages stick and turn as the next one slides over;
-//   - on page 1 the top sticky note tears off.
-// With reduced motion everything is shown at once and the ducks stay still.
-
-import { outlinePath, speedToPressure, streamline, strokeOutline } from './app/core/smooth.js';
+// data-manual: this module publishes the UI store and its actions on V.config.globals, then
+// calls V.start(). The page declares the rest in HTML (@click, :class, v-for, v-text).
+//   - the hero and the small mirror are steamed up: the pointer wipes the fog away, the fog
+//     slowly returns and drips run down from the wettest spots;
+//   - the tap knob switches between the morning and the night bathroom;
+//   - the header menu and the language list close on Escape and on an outside click.
+// With reduced motion the fog does not return, nothing drips and nothing is animated.
 
 const V = window.V;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-// ---------- The slate ----------
+const UI = V.reactive({
+  open: false,
+  lang: false,
+  dark: root.getAttribute('data-theme') !== 'light',
+  brush: 'finger',
+  clear: 0,
+  wiped: false,
+  wordsClear: false,
+  scrolled: false,
+});
 
-const SLATE = V.reactive({ colors: ['#ece9e1', '#a9bfd3', '#c9a3a6', '#a9bf9f', '#d8c08f'], color: '#ece9e1', count: 0 });
-const canvas = $('#slate-canvas');
-const ctx = canvas.getContext('2d');
-const strokes = []; // { color, size, points, who }
-let live = null;
-let lastSpot = null; // where the visitor drew last, for the ducks to doodle next to it
+// ---------- Theme ----------
 
-const dark = () => document.documentElement.getAttribute('data-theme') !== 'light';
-const ink = (c) => (c === '#ece9e1' && !dark() ? '#2b2f35' : c);
-
-function lerp(a, b, n) {
-  return Array.from({ length: n }, (_, i) => [a[0] + ((b[0] - a[0]) * (i + 1)) / n, a[1] + ((b[1] - a[1]) * (i + 1)) / n]);
-}
-
-const shapes = {
-  star: (cx, cy, r) => {
-    const pts = [];
-    for (let i = 0; i <= 5; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI * 4) / 5;
-      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-    }
-    return pts.flatMap((p, i) => (i ? lerp(pts[i - 1], p, 10) : [p]));
-  },
-  spiral: (cx, cy, r) => Array.from({ length: 80 }, (_, i) => [cx + Math.cos(i / 5) * (i / 80) * r, cy + Math.sin(i / 5) * (i / 80) * r]),
-  heart: (cx, cy, r) =>
-    Array.from({ length: 64 }, (_, i) => {
-      const t = (i / 63) * Math.PI * 2;
-      return [cx + (r / 17) * 16 * Math.sin(t) ** 3, cy - (r / 17) * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
-    }),
-  cloud: (cx, cy, r) =>
-    Array.from({ length: 72 }, (_, i) => {
-      const a = (i / 71) * Math.PI * 2;
-      const b = 1 + 0.16 * Math.sin(a * 5);
-      return [cx + Math.cos(a) * r * 1.5 * b, cy + Math.sin(a) * r * 0.8 * b];
-    }),
-};
-
-const bots = [
-  { el: $('#bot-mabel'), color: '#d8c08f', kinds: ['star', 'spiral'], i: 0, stroke: null, timer: 0 },
-  { el: $('#bot-otto'), color: '#a9bfd3', kinds: ['heart', 'cloud'], i: 0, stroke: null, timer: 0 },
-];
-
-function size() {
-  const r = canvas.getBoundingClientRect();
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.width = Math.round(r.width * dpr);
-  canvas.height = Math.round(r.height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  render();
-}
-
-function render() {
-  const r = canvas.getBoundingClientRect();
-  ctx.clearRect(0, 0, r.width, r.height);
-  const all = [...strokes, ...(live ? [live] : []), ...bots.filter((b) => b.stroke).map((b) => b.stroke)];
-  for (const s of all) {
-    if (!s.points.length) continue;
-    const path = new Path2D(outlinePath(strokeOutline(s.points, { size: s.size, thinning: 0.6 })));
-    ctx.save();
-    ctx.shadowColor = ink(s.color);
-    ctx.shadowBlur = dark() ? 8 : 0;
-    ctx.globalAlpha = 0.95;
-    ctx.fillStyle = ink(s.color);
-    ctx.fill(path);
-    ctx.restore();
-  }
-}
-
-const local = (e) => {
-  const r = canvas.getBoundingClientRect();
-  return [e.clientX - r.left, e.clientY - r.top];
-};
-
-canvas.addEventListener('pointerdown', (e) => {
+function setTheme(name) {
+  root.setAttribute('data-theme', name);
+  root.style.colorScheme = 'only ' + name;
+  UI.dark = name === 'dark';
   try {
-    canvas.setPointerCapture(e.pointerId);
+    localStorage.setItem('voodoo:theme', name);
   } catch {
-    // a synthetic pointer
+    // private mode: the choice lasts for this visit only
   }
-  const [x, y] = local(e);
-  const p = e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : 0.6;
-  live = { color: SLATE.color, size: 6, points: [[x, y, p]], last: [x, y, p], screen: [x, y], pen: e.pointerType === 'pen', pressure: p };
-  render();
-});
-canvas.addEventListener('pointermove', (e) => {
-  if (!live) return;
-  for (const ev of e.getCoalescedEvents?.() || [e]) {
-    const [x, y] = local(ev);
-    const dist = Math.hypot(x - live.screen[0], y - live.screen[1]);
-    if (dist < 0.8) continue;
-    live.screen = [x, y];
-    live.pressure = live.pen && ev.pressure > 0 ? ev.pressure : speedToPressure(live.pressure, dist);
-    live.last = streamline(live.last, [x, y, live.pressure], 0.45);
-    live.points.push(live.last);
-  }
-  render();
-});
-const end = () => {
-  if (!live) return;
-  strokes.push(live);
-  lastSpot = live.last;
-  live = null;
-  SLATE.count = strokes.filter((s) => s.who == null).length;
-  render();
-  wake();
-};
-canvas.addEventListener('pointerup', end);
-canvas.addEventListener('pointercancel', end);
-
-function slateClear() {
-  strokes.length = 0;
-  SLATE.count = 0;
-  render();
 }
+const toggleTheme = () => setTheme(UI.dark ? 'light' : 'dark');
 
-// ---------- Mabel and Otto doodle next to your lines ----------
+// ---------- Fog ----------
 
-let visible = true;
-let started = false;
+const BRUSHES = { finger: 17, palm: 50, sponge: 32 };
 
-/** A spot for a duck doodle: next to the last line, below the words and above the tools. */
-function spotFor(n) {
-  const r = canvas.getBoundingClientRect();
-  const top = Math.max(120, $('.slate-lead').getBoundingClientRect().bottom - r.top + 60);
-  const bottom = Math.max(top + 10, $('.slate-tools').getBoundingClientRect().top - r.top - 50);
-  const clampY = (y) => Math.min(bottom, Math.max(top, y));
-  const clampX = (x) => Math.min(r.width - 90, Math.max(90, x));
-  if (lastSpot) {
-    const side = n === 0 ? -1 : 1;
-    return [clampX(lastSpot[0] + side * (90 + Math.random() * 60)), clampY(lastSpot[1] + (Math.random() - 0.5) * 80)];
+class Fog {
+  /** box: the element the pointer wipes, canvas: the fog layer inside it. */
+  constructor(box, canvas, { brush = () => 'finger', onClear = null, drips = true, regrow = 0.016 } = {}) {
+    this.box = box;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d', { willReadFrequently: true });
+    this.brush = brush;
+    this.onClear = onClear;
+    this.drips = drips && !reduced;
+    this.regrow = reduced ? 0 : regrow;
+    this.last = null;
+    this.dripList = [];
+    this.live = false;
+    this.w = 0;
+    this.h = 0;
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.size();
+    new ResizeObserver(() => this.size()).observe(box);
+    box.addEventListener('pointerdown', (e) => this.down(e));
+    box.addEventListener('pointermove', (e) => this.move(e));
+    box.addEventListener('pointerup', () => this.up());
+    box.addEventListener('pointerleave', () => this.up());
+    box.addEventListener('pointercancel', () => this.up());
+    this.timer = setInterval(() => this.tick(), 120);
+    this.sampleTimer = setInterval(() => this.sample(), 600);
   }
-  return [clampX(r.width * (n === 0 ? 0.22 : 0.42)), clampY((top + bottom) / 2)];
-}
 
-function doodle(bot, n) {
-  clearTimeout(bot.timer);
-  if (reduced || !visible || document.hidden) return;
-  const [cx, cy] = spotFor(n);
-  const kind = bot.kinds[bot.i++ % bot.kinds.length];
-  const path = shapes[kind](cx, cy, 26 + Math.random() * 10);
-  bot.stroke = { color: bot.color, size: 4, points: [], who: n };
-  bot.el.classList.add('is-on');
-  let i = 0;
-  const step = () => {
-    if (!visible || document.hidden || !bot.stroke) return;
-    const p = path[i++];
-    if (!p) {
-      strokes.push(bot.stroke);
-      bot.stroke = null;
-      bot.el.classList.remove('is-on');
-      // Old duck doodles go away so the slate stays the visitor's.
-      const theirs = strokes.filter((s) => s.who === n);
-      if (theirs.length > 2) strokes.splice(strokes.indexOf(theirs[0]), 1);
-      render();
-      bot.timer = setTimeout(() => doodle(bot, n), 3200 + Math.random() * 2400);
+  color() {
+    return getComputedStyle(this.canvas).getPropertyValue('--fog-fill').trim() || '#dfeff2';
+  }
+
+  size() {
+    const r = this.box.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width));
+    const h = Math.max(1, Math.round(r.height));
+    if (w === this.w && h === this.h) return;
+    this.w = w;
+    this.h = h;
+    this.canvas.width = Math.round(w * this.dpr);
+    this.canvas.height = Math.round(h * this.dpr);
+    this.fill();
+  }
+
+  /** Cover the glass with fog and a grain of tiny droplets. */
+  fill(alpha = 1) {
+    const { ctx } = this;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = this.color();
+    ctx.fillRect(0, 0, this.w, this.h);
+    ctx.globalAlpha = 1;
+    this.grain();
+  }
+
+  grain() {
+    const { ctx } = this;
+    const n = Math.round((this.w * this.h) / 1400);
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    for (let i = 0; i < n; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random() * this.w, Math.random() * this.h, 0.6 + Math.random() * 1.4, 0, 6.3);
+      ctx.fill();
+    }
+  }
+
+  point(e) {
+    const r = this.box.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+
+  down(e) {
+    if (e.target.closest('a, button')) return;
+    this.live = true;
+    this.last = this.point(e);
+    this.dab(this.last[0], this.last[1], 1);
+    UI.wiped = true;
+  }
+
+  move(e) {
+    const p = this.point(e);
+    // Mouse and pen wipe on hover, like a hand passing over the glass; touch wipes while pressed.
+    if (e.pointerType === 'touch' && !this.live) return;
+    if (e.target.closest('a, button')) {
+      this.last = null;
       return;
     }
-    bot.stroke.points.push([p[0], p[1], 0.55 + 0.25 * Math.sin(i / 7)]);
-    bot.el.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
-    render();
-    bot.timer = setTimeout(step, 26);
-  };
-  step();
+    if (!this.last) this.last = p;
+    this.stroke(this.last, p);
+    this.last = p;
+    this.live = true;
+    UI.wiped = true;
+  }
+
+  up() {
+    if (this.live && this.last && this.drips && Math.random() < 0.7) this.drip(this.last[0], this.last[1]);
+    this.live = false;
+    this.last = null;
+  }
+
+  stroke(a, b) {
+    const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const r = BRUSHES[this.brush()] ?? 17;
+    const steps = Math.max(1, Math.ceil(dist / (r * 0.35)));
+    for (let i = 1; i <= steps; i++) this.dab(a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps, 1);
+  }
+
+  dab(x, y, strength) {
+    const { ctx } = this;
+    const r = BRUSHES[this.brush()] ?? 17;
+    ctx.globalCompositeOperation = 'destination-out';
+    const g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r);
+    g.addColorStop(0, `rgba(0,0,0,${strength})`);
+    g.addColorStop(0.7, `rgba(0,0,0,${strength * 0.85})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    if (this.brush() === 'sponge') ctx.fillRect(x - r, y - r * 0.8, r * 2, r * 1.6);
+    else {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 6.3);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /** A scripted finger that writes a loop across the glass, to show what the mirror does. */
+  hint(points, ms = 1500) {
+    if (reduced) return;
+    const start = performance.now();
+    let prev = null;
+    const step = (now) => {
+      const t = clamp((now - start) / ms, 0, 1);
+      const idx = t * (points.length - 1);
+      const i = Math.floor(idx);
+      const f = idx - i;
+      const a = points[i];
+      const b = points[Math.min(points.length - 1, i + 1)];
+      const p = [(a[0] + (b[0] - a[0]) * f) * this.w, (a[1] + (b[1] - a[1]) * f) * this.h];
+      if (prev) this.stroke(prev, p);
+      prev = p;
+      if (t < 1) requestAnimationFrame(step);
+      else this.drip(p[0], p[1]);
+    };
+    requestAnimationFrame(step);
+  }
+
+  drip(x, y) {
+    if (this.dripList.length > 5) return;
+    this.dripList.push({ x, y, to: y + 60 + Math.random() * 110, speed: 0.9 + Math.random() * 0.6 });
+  }
+
+  tick() {
+    const { ctx } = this;
+    if (document.hidden) return;
+    if (this.regrow) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = this.regrow;
+      ctx.fillStyle = this.color();
+      ctx.fillRect(0, 0, this.w, this.h);
+      ctx.globalAlpha = 1;
+    }
+    for (const d of this.dripList) {
+      const from = d.y;
+      d.y += d.speed * 5;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,.9)';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(d.x, from);
+      ctx.lineTo(d.x, d.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 3.6, 0, 6.3);
+      ctx.fillStyle = 'rgba(0,0,0,.9)';
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    this.dripList = this.dripList.filter((d) => d.y < d.to);
+  }
+
+  /** The share of the glass that is clear, from a small copy of the fog. */
+  sample() {
+    if (document.hidden || !this.onClear) return;
+    const w = 48;
+    const h = Math.max(8, Math.round((48 * this.h) / this.w));
+    this.probe ??= document.createElement('canvas');
+    this.probe.width = w;
+    this.probe.height = h;
+    const pc = this.probe.getContext('2d', { willReadFrequently: true });
+    pc.drawImage(this.canvas, 0, 0, w, h);
+    const data = pc.getImageData(0, 0, w, h).data;
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 110) clear++;
+    this.onClear(Math.round((clear / (w * h)) * 100));
+  }
+
+  /** Cover everything with fog again. */
+  refog() {
+    this.fill(1);
+  }
+
+  /** Clear everything at once (for keyboard and screen reader users). */
+  wipeAll() {
+    this.ctx.globalCompositeOperation = 'destination-out';
+    this.ctx.fillStyle = '#000';
+    this.ctx.fillRect(0, 0, this.w, this.h);
+    this.ctx.globalCompositeOperation = 'source-over';
+    this.sample();
+  }
 }
 
-/** The ducks start once they have walked in, and pick up again after you draw. */
-function wake() {
-  if (reduced || !started) return;
-  bots.forEach((b, n) => {
-    if (!b.stroke) {
-      clearTimeout(b.timer);
-      b.timer = setTimeout(() => doodle(b, n), 500 + n * 900);
-    }
-  });
+let heroFog = null;
+let wordsFog = null;
+
+function startFogs() {
+  const hero = $('#hero-glass');
+  if (hero) {
+    heroFog = new Fog(hero, $('#hero-fog'), { brush: () => UI.brush, onClear: (n) => (UI.clear = n) });
+    // A scripted finger draws a loop on the right of the glass, where the room is.
+    setTimeout(() => heroFog.hint([[0.58, 0.55], [0.64, 0.3], [0.74, 0.22], [0.84, 0.34], [0.8, 0.55], [0.7, 0.62], [0.62, 0.5], [0.68, 0.4]], 1900), 700);
+  }
+  const words = $('#words-glass');
+  if (words) {
+    wordsFog = new Fog(words, $('#words-fog'), { brush: () => (UI.brush === 'finger' ? 'palm' : UI.brush), drips: false, regrow: 0.004, onClear: (n) => (UI.wordsClear = n > 55) });
+    if (reduced) wordsFog.fill(0.82);
+  }
 }
-if (!reduced) {
-  setTimeout(() => {
-    started = true;
-    wake();
-  }, 4200);
+
+const refogHero = () => heroFog?.refog();
+function toggleWords() {
+  if (!wordsFog) return;
+  if (UI.wordsClear) wordsFog.refog();
+  else wordsFog.wipeAll();
+  setTimeout(() => wordsFog.sample(), 80);
 }
-new IntersectionObserver(
-  (entries) => {
-    const was = visible;
-    visible = entries.some((e) => e.isIntersecting);
-    if (visible && !was) {
-      for (const b of bots) b.stroke = null;
-      wake();
-    }
-  },
-  { threshold: 0.2 },
-).observe(canvas);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
-    for (const b of bots) b.stroke = null;
-    wake();
+
+// ---------- Menus ----------
+
+function closeMenus() {
+  UI.open = false;
+  UI.lang = false;
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('.bt-langs')) UI.lang = false;
+  if (!e.target.closest('.bt-head')) UI.open = false;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && (UI.open || UI.lang)) {
+    const lang = UI.lang;
+    closeMenus();
+    $(lang ? '#lang-btn' : '#menu-btn')?.focus();
   }
 });
-new ResizeObserver(size).observe(canvas);
-new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-// ---------- Notebook pages that turn ----------
-
-const pages = $$('.page');
-/** A page taller than the screen sticks only once its bottom is in view, so nothing is hidden. */
-function stickTops() {
-  const base = innerWidth <= 480 ? 70 : 76;
-  for (const page of pages) page.style.top = `${Math.min(base, innerHeight - page.offsetHeight - 12)}px`;
+/** Arrow keys inside a radio group made of buttons. */
+function radioKey(e) {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!step) return;
+  const items = $$('[role="radio"]', e.currentTarget);
+  const at = items.indexOf(e.target.closest('[role="radio"]'));
+  if (at < 0) return;
+  e.preventDefault();
+  const next = items[(at + step + items.length) % items.length];
+  next.focus();
+  next.click();
 }
-function turn() {
-  const vh = innerHeight;
-  pages.forEach((page, i) => {
-    const next = pages[i + 1];
-    if (!next || reduced) return;
-    const top = next.getBoundingClientRect().top;
-    const stick = parseFloat(getComputedStyle(page).top) || 76;
-    const k = Math.min(1, Math.max(0, 1 - (top - stick) / (vh * 0.9)));
-    page.style.transform = k ? `perspective(1400px) rotateX(${(k * 9).toFixed(2)}deg) scale(${(1 - k * 0.06).toFixed(4)})` : '';
-    page.style.filter = k ? `brightness(${(1 - k * 0.45).toFixed(3)})` : '';
-  });
-}
-let frame = 0;
-addEventListener(
-  'scroll',
-  () => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      turn();
-    });
-  },
-  { passive: true },
-);
-addEventListener('resize', () => {
-  stickTops();
-  turn();
-});
-stickTops();
-addEventListener('load', stickTops);
-for (const img of $$('.page img')) img.addEventListener('load', stickTops);
-turn();
 
-// Chalk lines on the pages draw themselves when they come into view.
-for (const path of $$('.draw-on')) path.style.setProperty('--len', Math.ceil(path.getTotalLength?.() || 2000));
-if ('IntersectionObserver' in window && !reduced) {
+// ---------- Page effects ----------
+
+function reveal() {
+  const items = $$('.bt-rise');
+  if (reduced || !('IntersectionObserver' in window)) {
+    for (const el of items) el.classList.add('is-in');
+    return;
+  }
   const io = new IntersectionObserver(
-    (entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue;
-        en.target.classList.add('is-drawn');
-        io.unobserve(en.target);
+    (list) => {
+      for (const it of list) {
+        if (it.isIntersecting) {
+          it.target.classList.add('is-in');
+          io.unobserve(it.target);
+        }
       }
     },
-    { threshold: 0.3 },
+    { rootMargin: '0px 0px -8% 0px' },
   );
-  for (const el of $$('.talk-slate')) io.observe(el);
-} else for (const el of $$('.talk-slate')) el.classList.add('is-drawn');
-
-// ---------- The tear-off note ----------
-
-const pad = $('#tearpad');
-const tear = () => pad.classList.add('is-torn');
-$('#tearnote').addEventListener('click', tear);
-if ('IntersectionObserver' in window && !reduced) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setTimeout(tear, 1600);
-        io.disconnect();
-      }
-    },
-    { threshold: 0.8 },
-  );
-  io.observe(pad);
+  for (const el of items) io.observe(el);
 }
 
-Object.assign(V.config.globals, { SLATE, slateClear });
+function onScroll() {
+  UI.scrolled = window.scrollY > 24;
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Redraw the fog tint when the theme changes: the next regrowth uses the new color.
+new MutationObserver(() => {
+  UI.dark = root.getAttribute('data-theme') !== 'light';
+  heroFog?.refog();
+  wordsFog?.refog();
+}).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+Object.assign(V.config.globals, { UI, toggleTheme, closeMenus, radioKey, refogHero, toggleWords });
 V.start();
+startFogs();
+reveal();

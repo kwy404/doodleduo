@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "doodleduo: free online whiteboard to draw together",
+    "description": "Draw together on an endless online whiteboard with up to four friends. Chat, voice, camera and screen sharing, peer to peer. No account, six words to join.",
+    "ogAlt": "doodleduo: a steamed bathroom mirror with a doodle, and two rubber ducks in a tub",
+    "app": "doodleduo: draw together"
+  },
+  "nav": {
+    "skip": "Skip to the content",
+    "home": "doodleduo home",
+    "main": "Main",
+    "words": "Six words",
+    "talk": "Talk",
+    "merge": "Same board",
+    "tools": "Tools",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "app": "Open the app",
+    "menu": "Menu",
+    "lang": "Language",
+    "theme": "Switch between the night and the morning bathroom",
+    "themeTitle": "Hot and cold tap"
+  },
+  "hero": {
+    "eyebrow": "A whiteboard for you and up to four friends",
+    "title": "Draw together on one endless board",
+    "lead": "Chat, voice, camera bubbles and screen sharing, all on the same board. Six words, a QR code or a link to connect. No account, no server in the middle.",
+    "start": "Start a board",
+    "story": "See how it works",
+    "mirrorLabel": "A steamed up mirror. Move the pointer over it to wipe the steam away and draw.",
+    "hint": "Wipe the mirror with your finger",
+    "clear": "{n}% clear",
+    "brush": "Brush",
+    "finger": "Finger",
+    "palm": "Palm",
+    "sponge": "Sponge",
+    "fogAgain": "Fog it up again",
+    "sceneAlt": "Mabel and Otto, two rubber ducks in a clawfoot tub, in front of a window"
+  },
+  "words": {
+    "eyebrow": "Join",
+    "title": "Six words. That is the whole sign up.",
+    "sub": "Press Invite friends and doodleduo writes six words on a mirror. Read them to a friend, let their phone camera scan the code, or send the link. All three carry the same six words.",
+    "mirrorLabel": "A small steamed mirror with six words written in the steam",
+    "wipe": "Wipe the mirror",
+    "fog": "Fog it up",
+    "linkNote": "works once, for ten minutes",
+    "type": "Type them",
+    "typeText": "Press Join and type the six words. Four letters of each word are enough.",
+    "scan": "Scan the code",
+    "scanText": "Point a phone camera at the QR code and the app opens on your board.",
+    "link": "Open the link",
+    "linkText": "The words ride in the part of the address after the #, which no server ever receives.",
+    "confirmTitle": "Then you are in. Nothing to confirm.",
+    "confirm": "The words seal the handshake, so only someone who has them can join. There are no words to read back and nobody has to approve. Next time, friends you drew with find each other again by themselves."
+  },
+  "talk": {
+    "eyebrow": "Talk",
+    "title": "Talk while you draw.",
+    "sub": "A chat with replies and reactions, a voice call with strong noise suppression, small camera bubbles that float next to each cursor, and screen sharing. Mute, turn the camera off or pick another mic or camera at any time. All of it straight between you.",
+    "sceneAlt": "Chat, camera bubbles and a call bar over a doodle on a shared board",
+    "q": "Who is drawing the tent?",
+    "a": "Me, give me a minute",
+    "inCall": "{n} in the call",
+    "points": "Chat with replies and reactions|Voice with strong noise suppression|Camera bubbles by each cursor|Screen sharing"
+  },
+  "merge": {
+    "eyebrow": "Same board",
+    "title": "Draw at once. It all lines up.",
+    "sub": "Every person holds the whole board. Each change is a small message stamped with a logical clock, applied with the same rules everywhere, so two people moving the same note end up in the same place. Someone who joins late gets the full board, pictures and chat included.",
+    "sceneAlt": "Three mirrors that show the same doodle: Ana, Bia, and Caio who joined late",
+    "ana": "Ana",
+    "bia": "Bia",
+    "caio": "Caio",
+    "late": "joins late",
+    "same": "The same board on every screen"
+  },
+  "tools": {
+    "eyebrow": "The shelf",
+    "title": "Everything a board needs.",
+    "items": [
+      [
+        "Pressure aware pen",
+        "Smooth lines. Mouse and fingers use your speed."
+      ],
+      [
+        "Highlighter and eraser",
+        "The eraser lifts whole strokes and shapes."
+      ],
+      [
+        "Shapes, arrows, text",
+        "Rectangles, ellipses, lines and handwritten text."
+      ],
+      [
+        "Notes and pictures",
+        "Paste or drop a picture: compressed, sent to all."
+      ],
+      [
+        "Select, then right click",
+        "Copy, group, lock, recolor or reorder. Long press on touch."
+      ],
+      [
+        "Undo that is yours",
+        "Never undoes what a friend just drew."
+      ],
+      [
+        "Endless, any screen",
+        "Two fingers pan and pinch on phones."
+      ],
+      [
+        "Boards you keep",
+        "Saved in your browser. PNG, SVG or a board file."
+      ],
+      [
+        "Install it",
+        "Opens offline. English, Portuguese, Spanish and Japanese."
+      ]
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "No account. No server of ours.",
+    "occupied": "Occupied",
+    "sceneAlt": "A bathroom door with an occupied sign: only the people you invite come in",
+    "points": [
+      "Drawings, chat, voice and video travel over encrypted WebRTC connections, directly between the people on the board.",
+      "To find each other, devices meet on public MQTT brokers. They only see a random topic and data sealed with a key made from your six words.",
+      "In an invite link the words sit after the #, a part of the address the browser never sends to any server.",
+      "Only a device that knows the six words can read or answer the handshake, so a stranger on the relay cannot join. There is nothing to type back and nobody to approve.",
+      "Friends you drew with are remembered on your devices only, with a long random secret that travels inside the encrypted connection.",
+      "Boards and chat are stored in your browser and nowhere else."
+    ]
+  },
+  "faq": {
+    "eyebrow": "The cabinet",
+    "title": "Good questions",
+    "items": [
+      [
+        "Is it free?",
+        "Yes, and open source under the MIT license. No ads, no tracking."
+      ],
+      [
+        "Do I need an account?",
+        "No. You open the app, press Invite friends and share six words. Nobody signs up, and there is no password to lose."
+      ],
+      [
+        "How many people can join?",
+        "Up to five on one board, you included. Anyone already on the board can invite the next person with new words."
+      ],
+      [
+        "What happens when everyone closes the board?",
+        "Each person keeps their copy in their browser. Next time, open the board: friends you drew with find each other again on their own, and the copies merge back into one."
+      ],
+      [
+        "Do I have to invite my friends again?",
+        "No. After the first time, friends you drew with on a board are remembered on your devices. When you both open that board you reconnect without a new invite. Forget a friend in the settings to stop that."
+      ],
+      [
+        "Why did a connection fail?",
+        "Some networks block direct connections. The app checks at start whether a public STUN server answers and explains what it finds. On strict networks you can add your own TURN server in the settings; none is built in."
+      ],
+      [
+        "How good is the noise suppression?",
+        "Strong mode runs the browser filters plus our own suppressor, which removes fans, hum and keyboard clicks while keeping your voice. You can test it on yourself in the settings."
+      ],
+      [
+        "Can I keep a copy of a board?",
+        "Export a PNG, an SVG or a board file. Opening a board file of a board you already have merges the two."
+      ],
+      [
+        "Does it work on a phone?",
+        "Yes. Two fingers pan and pinch, a long press opens the menu, and you can install it to the home screen. It opens offline."
+      ]
+    ]
+  },
+  "end": {
+    "title": "Grab a friend and a clean mirror.",
+    "sub": "Open the app, press Invite friends, then read six words out loud or send the link.",
+    "alt": "Mabel and Otto, two rubber ducks in a tub, waving",
+    "cta": "Start a board"
+  },
+  "foot": {
+    "about": "An endless board for you and your friends, peer to peer in the browser.",
+    "product": "Product",
+    "app": "Open the app",
+    "changelog": "Changelog",
+    "source": "Source code",
+    "issues": "Report a problem",
+    "security": "Security",
+    "more": "More from kwy404",
+    "languages": "Languages",
+    "madeBy": "Made by",
+    "built": "Built with {monsoon} and {voodoo}. MIT licensed.",
+    "github": "on GitHub"
+  },
+  "notFound": {
+    "title": "Page not found: doodleduo",
+    "h1": "Nothing drawn here",
+    "text": "This page is not on the mirror. The board is one click away.",
+    "home": "Go to doodleduo"
+  },
+  "lang": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "ja": "日本語"
+  }
+}
