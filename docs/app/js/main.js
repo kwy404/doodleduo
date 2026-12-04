@@ -66,7 +66,7 @@ const S = V.reactive({
   people: [],
   connected: false,
   dlg: '',
-  pair: { role: '', stage: '', words: [], qr: '', link: '', copied: false, left: '', relays: 0, relaysTotal: 0, peerName: '', expected: [], reason: '', tries: 3 },
+  pair: { role: '', stage: '', words: [], qr: '', link: '', copied: false, left: '', relays: 0, relaysTotal: 0, peerName: '', reason: '' },
   boards: [],
   sure: '',
   stun: { checked: false, ok: true, results: [] },
@@ -95,6 +95,7 @@ const S = V.reactive({
   camId: pref('cam', ''),
   outId: pref('speaker', ''),
   devices: { mic: [], cam: [], out: [] },
+  partners: [],
   dd: '',
   ddIndex: 0,
   canPickSpeaker: false,
@@ -513,12 +514,11 @@ async function renameBoard(name) {
 // ---------- Pairing ----------
 
 let joinInputs = null;
-let confirmInputs = null;
 let countdown = 0;
 
 function syncPair(p) {
   if (!p) {
-    S.pair = { role: '', stage: '', words: [], qr: '', link: '', copied: false, left: '', relays: 0, relaysTotal: 0, peerName: '', expected: [], reason: '', tries: 3 };
+    S.pair = { role: '', stage: '', words: [], qr: '', link: '', copied: false, left: '', relays: 0, relaysTotal: 0, peerName: '', reason: '' };
     return;
   }
   Object.assign(S.pair, {
@@ -530,17 +530,8 @@ function syncPair(p) {
     relays: p.relays || 0,
     relaysTotal: p.relaysTotal || 0,
     peerName: p.peerName || '',
-    expected: p.role === 'joiner' ? p.expected || [] : [],
     reason: p.reason || '',
-    tries: 3 - (p.attempts || 0),
   });
-  if (p.stage === 'confirm' && confirmInputs) {
-    if (!S.pair.confirmShown) {
-      confirmInputs.reset();
-      setTimeout(() => confirmInputs.focus(), 60);
-    }
-    S.pair.confirmShown = true;
-  }
   if (p.stage === 'done') {
     clearInterval(countdown);
     toast(t('pair.done', { name: p.peerName || t('people.friend') }), 'success');
@@ -556,7 +547,6 @@ async function invite() {
   S.dlg = 'invite';
   // Forget the words and the link of an earlier invite before the new ones arrive.
   syncPair(null);
-  S.pair.confirmShown = false;
   clearInterval(countdown);
   const p = await session.invite(new URL('./', location.href).href);
   if (!p) return;
@@ -596,19 +586,6 @@ async function startJoin() {
   await session.join(res.words, async (board, options) => {
     await openBoard(board.id, board.name, options);
   });
-}
-
-function confirmTyped() {
-  const res = confirmInputs.values();
-  if (!res.ok) {
-    confirmInputs.setError();
-    return;
-  }
-  const out = session.confirm(res.words);
-  if (out === 'wrong') {
-    confirmInputs.setError();
-    S.pair.tries = 3 - (session.pairing?.attempts || 0);
-  }
 }
 
 /** Joins with the words in the address bar hash (#join=...), then removes them from it. */
@@ -1420,12 +1397,12 @@ async function start() {
     S.boardName = meta.name;
     S.boardId = meta.id;
   });
+  session.on('partners', (list) => (S.partners = list.map((p) => ({ key: p.key, peerId: p.peerId, name: p.name }))));
   session.on('notice', (n) => {
     if (n.kind === 'full' || n.kind === 'rejected') toast(t('people.full', { max: MAX_MEMBERS }), 'warning', 6000);
   });
 
   joinInputs = wordInputs($('#join-words'), { idPrefix: 'join-word', onReady: () => startJoin() });
-  confirmInputs = wordInputs($('#confirm-words'), { idPrefix: 'confirm-word', onReady: () => confirmTyped() });
 
   let chatOff = null;
   session.on('board', () => {
@@ -1593,7 +1570,7 @@ Object.assign(V.config.globals, {
   copyInvite,
   openJoin: () => openJoin(),
   startJoin,
-  confirmTyped,
+  forgetPartner: (id) => session.forget(id),
   closeDialog,
   leaveBoard,
   openDialog: (name) => {

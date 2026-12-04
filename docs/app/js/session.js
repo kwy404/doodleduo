@@ -1,18 +1,18 @@
 // One open board and the people drawing on it. Local edits become CRDT operations that go to
 // every peer through the mesh (batched every 40 ms); a peer who connects gets the whole board in
 // small parts and asks for the pictures it lacks. Pairing uses six words through public relays:
-// the inviter shows the words, a QR code and an invite link that all carry the same words, the
-// friend types, scans or opens them, then the friend's screen shows six confirmation words that
-// the inviter types back before anything is shared.
+// the inviter shows the words, a QR code and an invite link that all carry the same words, and the
+// friend types, scans or opens them. That is all: the words seal the handshake, so the friend is
+// connected right away, with no word to type back and nothing to approve. The two devices then
+// remember each other with a long secret and reconnect by themselves whenever the board is open.
 
 import { Board, History } from '../core/crdt.js';
 import { ChatLog } from '../core/chat.js';
 import { Emitter, Mesh, MAX_MEMBERS } from '../core/mesh.js';
 import { RtcLink, buildIceServers } from '../core/rtc.js';
 import { CodeCreator, CodeJoiner, CODE_LIFETIME_MS } from '../core/pairing.js';
-import { invitePayload, packCode, readInvite, readReply, replyPayload, unpackCode } from '../core/invite.js';
-import { confirmWords, wordsLink } from '../core/words.js';
-import { randomId, sdpFingerprints } from '../core/crypto.js';
+import { PARTNER_WORDS, guestOffers, hostAnswers, makeOffer, newPartnerWords, resumePartner } from '../core/autopair.js';
+import { wordsLink } from '../core/words.js';
 import { BlobAssembler, blobMessages } from '../core/blobs.js';
 import { encodeQR, qrSvg } from '../core/qr.js';
 import { cleanName } from '../core/format.js';
@@ -40,7 +40,9 @@ export class Session extends Emitter {
     this.cursorPending = null;
     this.assembler = new BlobAssembler();
     this.asked = new Set();
-    this.pairing = null; // { role, words, nonce, peer, expected, attempts, stage }
+    this.pairing = null; // { role, words, peer, stage }
+    this.partners = []; // remembered friends of the open board: { key, boardId, peerId, name, words }
+    this.resumers = new Map(); // peer id -> a running reconnect
     this.saveTimer = 0;
     this.chat = new ChatLog();
     this.media = null;
@@ -79,6 +81,8 @@ export class Session extends Emitter {
     if (chat) this.chat.merge(chat);
     this.chat.onChange(() => this.saveSoon());
     this.emit('board', this.meta);
+    this.partners = [];
+    if (!keepPairing) this.resume().catch(() => {});
     return this.meta;
   }
 
@@ -209,18 +213,22 @@ export class Session extends Emitter {
     });
     this.mesh = mesh;
     mesh.on('members', () => this.emit('people', this.people));
-    mesh.on('link-open', ({ peerId, link }) => this._onPeer(peerId, link));
+    mesh.on('link-open', ({ peerId, link }) => {
+      this._onPeer(peerId, link);
+      this._afterOpen(peerId);
+    });
     mesh.on('link-close', ({ peerId }) => {
+      this._restartResume(peerId, 4000);
       this.media?.detach(peerId);
       this.emit('cursor', { id: peerId, gone: true });
     });
     mesh.on('message', (m) => this._onMessage(m));
-    mesh.on('held', ({ peerId }) => this._onHeld(peerId));
     mesh.on('full', (info) => this.emit('notice', { kind: 'full', ...info }));
     mesh.on('rejected', (info) => this.emit('notice', { kind: 'rejected', ...info }));
     mesh.on('refused', () => this._pairFailed('refused'));
-    mesh.on('link-failed', ({ link }) => {
-      if (this.pairing && !this.pairing.done) this._pairFailed(link?.diagnose?.(navigator.onLine) || 'timeout');
+    mesh.on('link-failed', ({ peerId, link }) => {
+      // Only the link of the person being paired fails the pairing, not a reconnect to someone else.
+      if (this.pairing && !this.pairing.done && peerId && peerId === this.pairing.peer) this._pairFailed(link?.diagnose?.(navigator.onLine) || 'timeout');
     });
     mesh.on('welcome', ({ board }) => {
       if (board?.name && board.name !== this.meta.name) {
@@ -260,7 +268,7 @@ export class Session extends Emitter {
     this.broadcast({ type: 'react', board: this.meta.id, op });
   }
 
-  async _onMessage({ from, body }) {
+  async _onMessage({ from, body, direct }) {
     if (!body || typeof body !== 'object') return;
     switch (body.type) {
       case 'ops':
@@ -308,13 +316,11 @@ export class Session extends Emitter {
           this.emit('board', this.meta);
         }
         return;
-      case 'pair':
-        if (this.pairing?.role === 'joiner' && from === this.pairing.peer) {
-          if (body.ok) {
-            this.pairing.done = true;
-            this.pairing.stage = 'done';
-            this.emit('pairing', this.pairing);
-          } else this._pairFailed('words');
+      case 'partner':
+        // The host of the invite hands over the secret for reconnecting. Only from the peer
+        // this device just paired with, over the direct link.
+        if (direct && Array.isArray(body.words) && body.words.length === PARTNER_WORDS && body.words.every((w) => typeof w === 'string' && w.length < 16) && this.pairing?.role === 'joiner' && from === this.pairing.peer) {
+          this._remember(from, this.pairing.peerName, body.words);
         }
         return;
       default:
@@ -329,17 +335,6 @@ export class Session extends Emitter {
 
   // ---------- Pairing ----------
 
-  _confirmFor(peerId, nonce) {
-    const link = this.mesh?.links.get(peerId) || this.mesh?.held.get(peerId);
-    const local = sdpFingerprints(link?.pc?.localDescription?.sdp).join(',');
-    const remote = sdpFingerprints(link?.pc?.remoteDescription?.sdp).join(',');
-    if (!local || !remote) {
-      console.warn('doodleduo: no fingerprints yet', !!link, link?.pc?.signalingState);
-      return null;
-    }
-    return confirmWords(local, remote, nonce);
-  }
-
   /** Starts an invite: six words, an invite link and a QR code of that link. Emits 'pairing' as it moves along. */
   async invite(appUrl) {
     this.stopPairing();
@@ -348,14 +343,10 @@ export class Session extends Emitter {
       this.emit('notice', { kind: 'full', max: MAX_MEMBERS, count: mesh.onlineCount() });
       return null;
     }
-    const nonce = randomId(12);
-    const offer = (async () => {
-      const { inviteId, sdp } = await mesh.createInvite();
-      const code = await packCode(invitePayload({ inviteId, board: { id: this.meta.id, name: this.meta.name }, host: { id: this.profile.id, name: this.profile.name, avatar: '' }, sdp }));
-      return { invite: code, nonce };
-    })();
+    const offer = makeOffer(mesh);
+    offer.catch(() => {});
     const creator = new CodeCreator(offer);
-    const pairing = { role: 'creator', creator, nonce, stage: 'starting', attempts: 0, relays: 0, relaysTotal: 0 };
+    const pairing = { role: 'creator', creator, stage: 'starting', relays: 0, relaysTotal: 0 };
     this.pairing = pairing;
     creator.on('status', (s) => {
       pairing.relays = s.connected.length;
@@ -365,19 +356,17 @@ export class Session extends Emitter {
     creator.on('expired', () => {
       if (this.pairing === pairing && !pairing.done) this._pairFailed('expired');
     });
-    creator.on('answer', async (msg) => {
+    creator.on('peer', (peer) => {
       if (this.pairing !== pairing) return;
-      try {
-        const reply = readReply(await unpackCode(String(msg.reply || '')));
-        pairing.peer = reply.peer.id;
-        pairing.peerName = reply.peer.name;
-        pairing.stage = 'connecting';
-        this.emit('pairing', pairing);
-        await mesh.acceptReply(reply, { hold: true });
-      } catch (err) {
-        this._pairFailed('damaged', err.message);
-      }
+      pairing.peer = peer.id;
+      pairing.peerName = peer.name;
+      pairing.stage = 'connecting';
+      this.emit('pairing', pairing);
     });
+    creator.on('failed', (err) => {
+      if (this.pairing === pairing) this._pairFailed('damaged', err.message);
+    });
+    hostAnswers(creator, mesh);
     try {
       const words = await creator.start();
       if (this.pairing !== pairing) return null;
@@ -395,43 +384,6 @@ export class Session extends Emitter {
     }
   }
 
-  _onHeld(peerId) {
-    const p = this.pairing;
-    if (!p || p.role !== 'creator' || p.peer !== peerId) {
-      this.mesh.refuse(peerId, 'unexpected');
-      return;
-    }
-    p.expected = this._confirmFor(peerId, p.nonce);
-    p.stage = 'confirm';
-    p.creator.stop();
-    this.emit('pairing', p);
-  }
-
-  /** The inviter typed the words on the friend's screen. Returns 'ok', 'wrong' or 'refused'. */
-  confirm(words) {
-    const p = this.pairing;
-    if (!p || p.role !== 'creator' || p.stage !== 'confirm') return 'wrong';
-    p.expected ??= this._confirmFor(p.peer, p.nonce);
-    if (!p.expected) return 'wrong';
-    if (words.join(' ') === p.expected.join(' ')) {
-      p.done = true;
-      p.stage = 'done';
-      this.mesh.sendTo(p.peer, { type: 'pair', ok: true });
-      this.mesh.release(p.peer);
-      this.emit('pairing', p);
-      return 'ok';
-    }
-    p.attempts++;
-    if (p.attempts >= 3) {
-      this.mesh.sendTo(p.peer, { type: 'pair', ok: false });
-      this.mesh.refuse(p.peer, 'words');
-      this._pairFailed('words');
-      return 'refused';
-    }
-    this.emit('pairing', p);
-    return 'wrong';
-  }
-
   /** Joins a friend's board with their six words. switchTo(board) opens that board here first. */
   async join(words, switchTo) {
     this.stopPairing();
@@ -446,37 +398,115 @@ export class Session extends Emitter {
     joiner.on('timeout', () => {
       if (this.pairing === pairing && !pairing.peer) this._pairFailed('nobody');
     });
-    joiner.on('offer', async (msg) => {
+    joiner.on('peer', (host) => {
       if (this.pairing !== pairing) return;
-      try {
-        const invite = readInvite(await unpackCode(String(msg.invite || '')));
-        pairing.nonce = String(msg.nonce || '').slice(0, 64);
-        pairing.peer = invite.host.id;
-        pairing.peerName = invite.host.name;
-        pairing.stage = 'connecting';
-        this.emit('pairing', pairing);
-        await switchTo(invite.board, { keepPairing: true });
-        if (this.pairing !== pairing) return;
-        const mesh = this._ensureMesh(false);
-        mesh.on('link-open', ({ peerId }) => {
-          if (peerId !== pairing.peer || pairing.expected) return;
-          pairing.expected = this._confirmFor(peerId, pairing.nonce);
-          pairing.stage = 'show';
-          joiner.stop();
-          this.emit('pairing', pairing);
-        });
-        const reply = await mesh.acceptInvite(invite);
-        joiner.sendAnswer({ reply: await packCode(replyPayload(reply)) });
-      } catch (err) {
-        this._pairFailed('damaged', err.message);
-      }
+      pairing.peer = host.id;
+      pairing.peerName = host.name;
+      pairing.stage = 'connecting';
+      this.emit('pairing', pairing);
     });
+    joiner.on('failed', (err) => {
+      if (this.pairing === pairing) this._pairFailed('damaged', err.message);
+    });
+    guestOffers(joiner, () => {
+      if (this.pairing !== pairing) throw new Error('cancelled');
+      return this._ensureMesh(false);
+    }, { prepare: (invite) => switchTo(invite.board, { keepPairing: true }) });
     try {
       await joiner.start(words);
     } catch (err) {
       this._pairFailed('relays', err.message);
     }
     return pairing;
+  }
+
+  /** The link to the pairing peer opened: pairing is done, the two remember each other. */
+  _afterOpen(peerId) {
+    this._stopResume(peerId);
+    const p = this.pairing;
+    if (!p || p.done || p.peer !== peerId) return;
+    p.done = true;
+    p.stage = 'done';
+    p.creator?.stop();
+    if (p.joiner) p.joiner.connected = true;
+    p.joiner?.stop();
+    this.emit('pairing', p);
+    // The host picks the long secret and hands it over inside the encrypted link.
+    if (p.role === 'creator') {
+      const words = newPartnerWords();
+      this._remember(peerId, p.peerName, words);
+      this.mesh.sendTo(peerId, { type: 'partner', words });
+    }
+  }
+
+  // ---------- Remembered partners ----------
+
+  async _remember(peerId, name, words) {
+    if (!this.meta) return;
+    const record = { key: `${this.meta.id}:${peerId}`, boardId: this.meta.id, peerId, name: cleanName(name, 'Friend'), words, added: Date.now() };
+    await db.putPartner(record);
+    this.partners = [...this.partners.filter((x) => x.peerId !== peerId), record];
+    this.emit('partners', this.partners);
+  }
+
+  /** Friends this board reconnects to by itself. */
+  get remembered() {
+    return this.partners;
+  }
+
+  /** Forget a friend: no more automatic reconnecting with them. */
+  async forget(peerId) {
+    this._stopResume(peerId);
+    const gone = this.partners.find((x) => x.peerId === peerId);
+    if (!gone) return;
+    await db.deletePartner(gone.key);
+    this.partners = this.partners.filter((x) => x.peerId !== peerId);
+    this.emit('partners', this.partners);
+  }
+
+  /** Looks for every remembered friend of the open board, with no new invite. */
+  async resume() {
+    if (!this.meta) return;
+    const id = this.meta.id;
+    const list = await db.listPartners(id);
+    if (this.meta?.id !== id) return;
+    this.partners = list;
+    this.emit('partners', list);
+    for (const partner of list) this._startResume(partner);
+  }
+
+  _startResume(partner) {
+    if (!this.meta || this.meta.id !== partner.boardId || this.resumers.has(partner.peerId) || this.mesh?.links.has(partner.peerId)) return;
+    if (this.mesh?.closed) return;
+    // An invite or a join with this very friend is under way: that one wins.
+    if (this.pairing && !this.pairing.done && this.pairing.peer === partner.peerId) return;
+    const run = resumePartner({ partner, selfId: this.profile.id, boardId: this.meta.id, getMesh: (host) => this._ensureMesh(host) });
+    this.resumers.set(partner.peerId, run);
+    // Answers exchanged: the link should open soon. When it does not, begin again.
+    run.side.on('peer', () => {
+      clearTimeout(run.timer);
+      run.timer = setTimeout(() => this._restartResume(partner.peerId, 100), 45000);
+    });
+    run.side.on('failed', () => this._restartResume(partner.peerId, 15000));
+  }
+
+  _stopResume(peerId) {
+    const run = this.resumers.get(peerId);
+    if (!run) return;
+    clearTimeout(run.timer);
+    run.stop();
+    this.resumers.delete(peerId);
+  }
+
+  _restartResume(peerId, wait) {
+    const partner = this.partners.find((x) => x.peerId === peerId);
+    if (!partner || !this.meta) return;
+    this._stopResume(peerId);
+    const boardId = partner.boardId;
+    setTimeout(() => {
+      const still = this.partners.find((x) => x.peerId === peerId);
+      if (still && this.meta?.id === boardId && !this.mesh?.closed) this._startResume(still);
+    }, wait);
   }
 
   _pairFailed(reason, detail = '') {
@@ -496,7 +526,6 @@ export class Session extends Emitter {
     if (!p) return;
     p.creator?.stop();
     p.joiner?.stop();
-    if (!p.done && p.peer && this.mesh?.held.has(p.peer)) this.mesh.refuse(p.peer, 'cancelled');
     this.pairing = null;
   }
 
@@ -507,6 +536,7 @@ export class Session extends Emitter {
   }
 
   _leaveMesh() {
+    for (const id of [...this.resumers.keys()]) this._stopResume(id);
     this.media?.leave();
     this.flush();
     if (this.mesh) {

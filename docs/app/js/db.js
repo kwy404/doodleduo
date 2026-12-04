@@ -2,7 +2,7 @@
 // state of each board and the pictures they use, by hash. Nothing is uploaded anywhere.
 
 const NAME = 'doodleduo';
-const VERSION = 1;
+const VERSION = 2;
 let opening = null;
 
 function open() {
@@ -13,6 +13,7 @@ function open() {
       if (!db.objectStoreNames.contains('boards')) db.createObjectStore('boards', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('states')) db.createObjectStore('states');
       if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs');
+      if (!db.objectStoreNames.contains('partners')) db.createObjectStore('partners', { keyPath: 'key' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -45,7 +46,16 @@ export const putState = (id, state) => run('states', 'readwrite', (s) => s.put(s
 export async function deleteBoard(id) {
   await run('boards', 'readwrite', (s) => s.delete(id));
   await run('states', 'readwrite', (s) => s.delete(id));
+  for (const p of await listPartners(id)) await deletePartner(p.key);
 }
+
+/** Friends a board reconnects to by itself: { key: boardId:peerId, boardId, peerId, name, words }. */
+export async function listPartners(boardId) {
+  const all = (await run('partners', 'readonly', (s) => s.getAll())) || [];
+  return all.filter((p) => p.boardId === boardId);
+}
+export const putPartner = (partner) => run('partners', 'readwrite', (s) => s.put(partner));
+export const deletePartner = (key) => run('partners', 'readwrite', (s) => s.delete(key));
 
 /** Pictures: { mime, bytes } by SHA-256 hex. */
 export const getBlob = (hash) => run('blobs', 'readonly', (s) => s.get(hash));

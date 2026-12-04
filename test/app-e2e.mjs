@@ -8,7 +8,7 @@
 //   2. Bia joins three times, once each way, and lands in the same room every time: by opening
 //      the invite link (the hash is cleared), by putting the whole phrase into the first box
 //      (it spreads one word per box), and by the link decoded from the QR code. Each time she
-//      reads the confirmation words back, which Ana types.
+//      is connected right away, nothing to type back.
 //   3. Ana and Bia draw and edit the same elements at once; both replicas must end identical.
 //   4. Undo, chat with a reply and a reaction (and the menu of a message), a voice call (and
 //      the menu of a call member) through the noise suppression
@@ -101,19 +101,16 @@ async function openInvite(host) {
   return { words, link, qr };
 }
 
-// The guest started joining (by link, words or QR): read the confirmation words back to Ana.
+// The guest started joining (by link, words or QR): that is all. Both are connected with nothing
+// typed back and nothing to approve, and neither screen ever shows a confirmation step.
 async function confirmPair(host, guest) {
-  await guest.page.waitForFunction(() => document.querySelector('#show-words')?.dataset.words?.split(' ').length === 6, null, { timeout: 90000, polling: 250 });
-  const confirm = (await guest.page.getAttribute('#show-words', 'data-words')).split(' ');
-  await host.page.waitForSelector('#confirm-word-0', { state: 'visible', timeout: 30000 });
-  for (let i = 0; i < 6; i++) await host.page.fill(`#confirm-word-${i}`, confirm[i]);
-  await host.page.click('#confirm-btn');
-  await guest.page.waitForFunction(() => window.doodleduo.S.pair.stage === 'done', null, { timeout: 30000 }).catch(async (err) => {
-    const info = (p) => run(p, () => JSON.stringify({ pair: window.doodleduo.S.pair, attempts: window.doodleduo.session().pairing?.attempts, links: [...(window.doodleduo.session().mesh?.links.keys() || [])], held: [...(window.doodleduo.session().mesh?.held.keys() || [])], expected: window.doodleduo.session().pairing?.expected }));
+  await guest.page.waitForFunction(() => window.doodleduo.S.pair.stage === 'done', null, { timeout: 90000, polling: 250 }).catch(async (err) => {
+    const info = (p) => run(p, () => JSON.stringify({ pair: window.doodleduo.S.pair, links: [...(window.doodleduo.session().mesh?.links.keys() || [])] }));
     console.log('host', await info(host));
     console.log('guest', await info(guest));
     throw err;
   });
+  ok((await host.page.locator('#confirm-words').count()) === 0 && (await guest.page.locator('#show-words').count()) === 0, 'no confirmation words are asked or shown');
   await guest.page.waitForFunction(() => window.doodleduo.S.people.length === 2 && !window.doodleduo.S.dlg, null, { timeout: 30000 });
   await host.page.waitForFunction(() => !window.doodleduo.S.dlg, null, { timeout: 10000 });
   const boards = await Promise.all([host, guest].map((p) => run(p, () => window.doodleduo.session().meta.id)));
@@ -385,7 +382,7 @@ try {
   await openLink(bia, first.link);
   log('Bia opened the invite link: the words left the address bar and the join started');
   await confirmPair(ana, bia);
-  log('Bia joined by the link and the confirmation words matched');
+  log('Bia joined by the link and was connected right away');
   await converge([ana, bia], 'after joining by the link');
   const hasPicture = (p) =>
     run(p, async () => {

@@ -39,7 +39,7 @@ describe('app languages', () => {
   it('defines every key the app uses', () => {
     const files = ['docs/app/index.html', 'docs/app/js/main.js', 'docs/app/js/words-ui.js', 'docs/app/js/controls.js'];
     const keys = new Set(files.flatMap((f) => used(readFileSync(f, 'utf8'))));
-    for (const reason of ['relays', 'nobody', 'expired', 'words', 'refused', 'damaged', 'timeout', 'no-stun', 'blocked', 'strict-nat', 'offline']) keys.add(`fail.${reason}`);
+    for (const reason of ['relays', 'nobody', 'expired', 'refused', 'damaged', 'timeout', 'no-stun', 'blocked', 'strict-nat', 'offline']) keys.add(`fail.${reason}`);
     const missing = [...keys].filter((k) => !(k in DICT.en) && !k.endsWith('.'));
     expect(missing).toEqual([]);
   });

@@ -143,7 +143,7 @@
   </main>
 </div>
 
-<!-- Invite: six words, a QR code and a link that carry the same words, then the confirmation words typed back. -->
+<!-- Invite: six words, a QR code and a link that carry the same words. The friend is in as soon as they use one. -->
 <dialog data-dlg="invite" id="invite-dialog" class="modal" aria-labelledby="invite-title">
   <div class="modal-box pair-box">
     <button type="button" class="modal-close" @click="closeDialog()" :aria-label="t('dlg.close')"></button>
@@ -177,13 +177,6 @@
       <span class="spinner" aria-hidden="true"></span>
       <p v-text="t('pair.connecting', { name: S.pair.peerName || t('people.friend') })"></p>
     </div>
-    <div v-show="S.pair.stage === 'confirm'">
-      <h2 class="pair-title" v-text="t('confirm.title', { name: S.pair.peerName || t('people.friend') })">Check the words</h2>
-      <p class="pair-sub" v-text="t('confirm.sub')"></p>
-      <div id="confirm-words" v-ignore></div>
-      <p class="pair-error" v-show="S.pair.tries < 3" v-text="t('confirm.wrong', { n: S.pair.tries })"></p>
-      <div class="modal-actions"><button id="confirm-btn" type="button" class="btn btn-primary" @click="confirmTyped()"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield"/></svg><span v-text="t('confirm.button')">Let them in</span></button></div>
-    </div>
     <div v-show="S.pair.stage === 'done'" class="pair-wait">
       <svg class="ic ic-xl ok" aria-hidden="true"><use href="icons.svg#i-check"/></svg>
       <p v-text="t('pair.done', { name: S.pair.peerName || t('people.friend') })"></p>
@@ -195,7 +188,7 @@
   </div>
 </dialog>
 
-<!-- Join: type the six words, then read six words back. -->
+<!-- Join: type the six words. Nothing else to do. -->
 <dialog data-dlg="join" id="join-dialog" class="modal" aria-labelledby="join-title">
   <div class="modal-box pair-box">
     <button type="button" class="modal-close" @click="closeDialog()" :aria-label="t('dlg.close')"></button>
@@ -209,13 +202,6 @@
       <span class="spinner" aria-hidden="true"></span>
       <p v-text="S.pair.stage === 'finding' ? t('join.finding') : t('pair.connecting', { name: S.pair.peerName || t('people.friend') })"></p>
       <p class="pair-meta" v-text="t('pair.relays', { n: S.pair.relays, total: S.pair.relaysTotal })"></p>
-    </div>
-    <div v-show="S.pair.stage === 'show'">
-      <h2 class="pair-title" v-text="t('show.title', { name: S.pair.peerName || t('people.friend') })">Read these words</h2>
-      <p class="pair-sub" v-text="t('show.sub')"></p>
-      <ol class="word-tiles word-tiles-big" id="show-words" :data-words="S.pair.expected.join(' ')">
-        <li v-for="(w, i) in S.pair.expected" :key="i"><span class="n" v-text="i + 1"></span><span class="w" v-text="w"></span></li>
-      </ol>
     </div>
     <div v-show="S.pair.stage === 'done'" class="pair-wait">
       <svg class="ic ic-xl ok" aria-hidden="true"><use href="icons.svg#i-check"/></svg>
@@ -285,6 +271,11 @@
         <div class="range-row" v-show="S.noiseMode === 'strong'"><span id="sens-label" v-text="t('settings.sensitivity')">Sensitivity</span><div id="sensitivity" class="slider" role="slider" tabindex="0" aria-labelledby="sens-label" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="S.sensitivity" :aria-valuetext="S.sensitivity + '%'" :style="{ '--p': S.sensitivity + '%' }" @keydown="sliderKey($event)" @pointerdown="sliderDown($event)"><span class="slider-track"><i class="slider-fill"></i></span><b class="slider-thumb"></b></div></div>
         <div class="mic-test"><button id="mic-test-btn" type="button" class="btn btn-outline btn-xs" @click="toggleMicTest()"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mic"/></svg><span v-text="S.testing ? t('settings.micTestStop') : t('settings.micTest')">Test my mic</span></button><span class="meter" aria-hidden="true"><i :style="{ width: (S.testing ? S.micLevel : 0) + '%' }"></i></span><span class="gate" :class="{ open: S.micGate }" v-show="S.testing && S.noiseMode === 'strong'" v-text="S.micGate ? t('settings.gateOpen') : t('settings.gateClosed')"></span></div>
         <p class="text-sm text-muted-foreground" v-text="t('settings.micTestHint')"></p>
+      </div>
+      <div class="field partners"><span class="field-label" id="partners-label" v-text="t('partners.title')">Friends who reconnect by themselves</span>
+        <ul class="partner-list" aria-labelledby="partners-label"><li v-for="p in S.partners" :key="p.key"><span class="partner-name" v-text="p.name"></span><button type="button" class="btn btn-ghost btn-xs" @click="forgetPartner(p.peerId)" :aria-label="t('partners.forgetName', { name: p.name })" v-text="t('partners.forget')">Forget</button></li></ul>
+        <p class="text-sm text-muted-foreground" v-show="S.partners.length === 0" v-text="t('partners.none')"></p>
+        <p class="text-sm text-muted-foreground" v-text="t('partners.hint')"></p>
       </div>
       <div class="field"><span class="field-label" v-text="t('settings.check')">Connection check</span>
         <ul class="stun-list"><li v-for="r in S.stun.results" :key="r.host"><span class="dot" :class="{ ok: r.ok }"></span><span v-text="r.host"></span><span class="ms" v-text="r.ok ? r.ms + ' ms' : t('settings.noAnswer')"></span></li></ul>
