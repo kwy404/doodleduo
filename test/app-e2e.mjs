@@ -245,7 +245,8 @@ try {
   await ana.page.waitForFunction(() => document.activeElement?.id === 'text-editor', null, { timeout: 5000 });
   await ana.page.keyboard.type('Plan');
   await ana.page.keyboard.press('Escape');
-  const [note] = await notes(ana);
+  await ana.page.waitForFunction(() => window.doodleduo.view().list.some((e) => e.type === 'note' && e.text === 'Plan'), null, { timeout: 5000 }).catch(() => {});
+  const note = (await notes(ana)).find((n) => n.text === 'Plan');
   ok(note?.text === 'Plan', 'Add a sticky note puts a note where the menu opened');
   log(`right click on the empty board: ${boardCmds.length} items, and "Add a sticky note" made a note there`);
 
@@ -423,10 +424,13 @@ try {
   log('Bia joined the same room a third time from the QR code');
 
   // Cursors: Ana's pointer shows on Bia's screen.
-  await ana.page.mouse.move(700, 420);
-  await ana.page.mouse.move(720, 430);
-  for (let i = 0; i < 10; i++) await ana.page.mouse.move(700 + i * 4, 420 + i * 2);
-  await bia.page.waitForSelector('#cursors .peer-cursor', { timeout: 10000 });
+  // A real pointer keeps moving, so move it until the other screen shows it.
+  for (let round = 0; round < 20; round++) {
+    for (let i = 0; i < 10; i++) await ana.page.mouse.move(700 + i * 4 + round, 420 + i * 2);
+    if (await bia.page.$('#cursors .peer-cursor')) break;
+    await ana.page.waitForTimeout(300);
+  }
+  await bia.page.waitForSelector('#cursors .peer-cursor', { timeout: 5000 });
   log('the live cursor of Ana shows on the screen of Bia');
 
   await Promise.all([stroke(ana, 200, 520), stroke(bia, 260, 560, -1), run(ana, () => window.doodleduo.edit('move', 15)), run(bia, () => window.doodleduo.edit('color', 15)), run(bia, () => window.doodleduo.edit('delete', 2))]);
