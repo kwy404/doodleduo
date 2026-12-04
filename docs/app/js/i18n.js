@@ -1,5 +1,7 @@
-// English and Portuguese (Brazil). t() reads the language from the reactive store, so every
-// binding that calls it updates when the language changes.
+// English, Portuguese (Brazil), Spanish and Japanese. t() reads the language from the reactive
+// store, so every binding that calls it updates when the language changes.
+import { ES } from './i18n-es.js';
+import { JA } from './i18n-ja.js';
 
 const EN = {
   'top.home': 'doodleduo home',
@@ -469,7 +471,18 @@ const PT = {
   'media.failed': 'Algo deu errado na chamada.',
 };
 
-export const DICT = { en: EN, pt: PT };
+export const DICT = { en: EN, pt: PT, es: ES, ja: JA };
+
+/** The languages of the app: the code, its name in itself and the BCP 47 tag for dates and the page. */
+export const LANGS = [
+  { code: 'en', name: 'English', tag: 'en' },
+  { code: 'pt', name: 'Português', tag: 'pt-BR' },
+  { code: 'es', name: 'Español', tag: 'es' },
+  { code: 'ja', name: '日本語', tag: 'ja' },
+];
+
+/** The BCP 47 tag of an app language. */
+export const tagOf = (lang) => (LANGS.find((l) => l.code === lang) || LANGS[0]).tag;
 
 let store = { lang: 'en' };
 
@@ -478,13 +491,19 @@ export function bindStore(s) {
   store = s;
 }
 
-/** The language of this browser: Portuguese for pt, English for everything else. */
+/** The app language that fits a browser language: pt, es and ja when they match, English otherwise. */
+export function pickLang(browser) {
+  const code = String(browser || 'en').toLowerCase().slice(0, 2);
+  return LANGS.some((l) => l.code === code) ? code : 'en';
+}
+
+/** The language of this browser, from its first preferred language. */
 export function detectLang() {
-  return String(navigator.language || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  return pickLang((navigator.languages && navigator.languages[0]) || navigator.language);
 }
 
 export function t(key, vars = {}) {
-  const lang = store.lang === 'pt' ? 'pt' : 'en';
+  const lang = store.lang in DICT ? store.lang : 'en';
   let s = DICT[lang][key] ?? EN[key];
   if (s == null) return '';
   for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));

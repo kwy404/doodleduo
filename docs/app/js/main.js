@@ -16,7 +16,8 @@ import { Session, MAX_MEMBERS } from './session.js';
 import { MediaManager } from './media.js';
 import { REACTIONS } from '../core/chat.js';
 import { wordInputs } from './words-ui.js';
-import { bindStore, detectLang, t } from './i18n.js';
+import { bindStore, detectLang, tagOf, LANGS, pickLang, t } from './i18n.js';
+import { createControls } from './controls.js';
 import * as db from './db.js';
 import * as images from './images.js';
 import * as exporter from './exporter.js';
@@ -94,6 +95,8 @@ const S = V.reactive({
   camId: pref('cam', ''),
   outId: pref('speaker', ''),
   devices: { mic: [], cam: [], out: [] },
+  dd: '',
+  ddIndex: 0,
   canPickSpeaker: false,
   testing: false,
   micLevel: 0,
@@ -469,7 +472,7 @@ async function importBoard(file) {
 
 async function listBoards() {
   const all = await db.listBoards();
-  S.boards = all.map((b) => ({ id: b.id, name: b.name, thumb: b.thumb || '', when: new Date(b.updated || b.created || Date.now()).toLocaleString(S.lang === 'pt' ? 'pt-BR' : 'en'), current: b.id === S.boardId }));
+  S.boards = all.map((b) => ({ id: b.id, name: b.name, thumb: b.thumb || '', when: new Date(b.updated || b.created || Date.now()).toLocaleString(tagOf(S.lang)), current: b.id === S.boardId }));
 }
 
 async function newBoard() {
@@ -707,7 +710,7 @@ function onCursor({ id, x, y, gone }) {
 
 // ---------- Chat ----------
 
-const timeFmt = () => new Intl.DateTimeFormat(S.lang === 'pt' ? 'pt-BR' : 'en', { hour: '2-digit', minute: '2-digit' });
+const timeFmt = () => new Intl.DateTimeFormat(tagOf(S.lang), { hour: '2-digit', minute: '2-digit' });
 
 function renderChat() {
   const me = replica;
@@ -895,10 +898,41 @@ function saveProfile() {
   renderPeople();
 }
 
+const controls = createControls(S, t, {
+  pick: (kind, id) => {
+    if (kind === 'mic') {
+      S.micId = id;
+      media.setMic(id).then(refreshDevices);
+    } else if (kind === 'cam') {
+      S.camId = id;
+      media.setCamera(id).then(refreshDevices);
+    } else {
+      S.outId = id;
+      media.setSpeaker(id);
+    }
+  },
+  sensitivity: (v) => media.setSensitivity(v),
+});
+
 function setLang(lang) {
   S.lang = lang;
   setPref('lang', lang);
-  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.documentElement.lang = tagOf(lang);
+}
+
+/** A link from the website can carry the language: ?lang=ja. It is saved, then removed from the address. */
+function langFromAddress() {
+  try {
+    const url = new URL(location.href);
+    const asked = url.searchParams.get('lang');
+    if (!asked) return;
+    if (LANGS.some((l) => l.code === asked)) S.lang = pickLang(asked);
+    setPref('lang', S.lang);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch {
+    // an odd address: keep the saved language
+  }
 }
 
 function setTheme(name) {
@@ -1339,8 +1373,9 @@ let input = null;
 // ---------- Start ----------
 
 async function start() {
+  langFromAddress();
   applyTheme();
-  document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+  document.documentElement.lang = tagOf(S.lang);
   const profile = { id: replica, name: S.name || t('people.you'), color: S.me };
   session = new Session({ profile, turn: pref('turn', null) });
   session.media = media;
@@ -1601,6 +1636,8 @@ Object.assign(V.config.globals, {
   setCamera: (id) => media.setCamera(id).then(refreshDevices),
   setSpeaker: (id) => media.setSpeaker(id),
   setSensitivity: (v) => media.setSensitivity(Number(v)),
+  LANGS,
+  ...controls,
   toggleMicTest,
 });
 

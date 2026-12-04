@@ -529,11 +529,17 @@ try {
 
   // Microphone picker: switch to another fake microphone during the call.
   await ana.page.click('#settings-btn');
-  await ana.page.waitForFunction(() => document.querySelectorAll('#mic-select option').length > 1, null, { timeout: 15000 });
-  const mics = await ana.page.$$eval('#mic-select option', (o) => o.map((x) => ({ id: x.value, label: x.textContent })).filter((x) => x.id));
+  await ana.page.waitForFunction(() => document.querySelectorAll('#mic-list [role="option"]').length > 1, null, { timeout: 15000 });
+  const mics = await ana.page.$$eval('#mic-list [role="option"]', (o) => o.map((x, i) => ({ i, id: x.dataset.id, label: x.textContent })).filter((x) => x.id));
   const micBefore = await run(ana, () => window.doodleduo.media.micDevice);
   const micPick = mics.find((m) => m.id !== micBefore && m.id !== 'default') || mics[0];
-  await ana.page.selectOption('#mic-select', micPick.id);
+  // The custom listbox: open it with the button, move with the arrow keys and choose with Enter.
+  await ana.page.click('#mic-select');
+  ok((await ana.page.getAttribute('#mic-select', 'aria-expanded')) === 'true', 'the microphone list opens');
+  await ana.page.keyboard.press('Home');
+  for (let i = 0; i < micPick.i; i++) await ana.page.keyboard.press('ArrowDown');
+  await ana.page.keyboard.press('Enter');
+  ok((await ana.page.getAttribute('#mic-select', 'aria-expanded')) === 'false', 'Enter chooses and closes the list');
   await ana.page.waitForFunction((id) => window.doodleduo.media.micDevice === id, micPick.id, { timeout: 15000 });
   bytes = await flowing();
   ok(bytes > 0, 'the voice still flows after the microphone change');
@@ -560,11 +566,12 @@ try {
 
   // Camera picker: switch cameras while the camera is on.
   await ana.page.click('#settings-btn');
-  await ana.page.waitForFunction(() => document.querySelectorAll('#cam-select option').length > 1, null, { timeout: 15000 });
-  const cams = await ana.page.$$eval('#cam-select option', (o) => o.map((x) => ({ id: x.value, label: x.textContent })).filter((x) => x.id));
+  await ana.page.waitForFunction(() => document.querySelectorAll('#cam-list [role="option"]').length > 1, null, { timeout: 15000 });
+  const cams = await ana.page.$$eval('#cam-list [role="option"]', (o) => o.map((x, i) => ({ i, id: x.dataset.id, label: x.textContent })).filter((x) => x.id));
   const camBefore = await run(ana, () => window.doodleduo.media.camDevice);
   const camPick = cams.find((c) => c.id !== camBefore) || cams[0];
-  await ana.page.selectOption('#cam-select', camPick.id);
+  await ana.page.click('#cam-select');
+  await ana.page.click(`#cam-opt-${camPick.i}`);
   await ana.page.waitForFunction((id) => window.doodleduo.media.camDevice === id, camPick.id, { timeout: 15000 });
   await ana.page.keyboard.press('Escape');
   await bubble();
