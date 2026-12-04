@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){}})();</script>
 <title>Page not found: doodleduo</title>
 <link rel="icon" href="/doodleduo/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#efeee9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0c0f; color: #f1efe8; font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  :root { --bg: #0a0c0f; --text: #f1efe8; --muted: #8f959d; --btn: #a9bfd3; --btn-text: #0a0c0f; }
+  :root[data-theme="light"] { --bg: #efeee9; --text: #16191d; --muted: #5d636a; --btn: #5f7b97; --btn-text: #ffffff; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
   h1 { font-size: 40px; letter-spacing: -.03em; margin: 12px 0 6px; }
-  p { color: #8f959d; margin: 0 0 24px; }
-  a { color: #0a0c0f; background: #a9bfd3; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--btn-text); background: var(--btn); text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; }
   img { width: 120px; height: 120px; }
+  :root[data-theme="light"] .only-dark, :root:not([data-theme="light"]) .only-light { display: none; }
 </style>
 </head>
 <body>
 <main>
-  <img src="/doodleduo/assets/head-dark.svg" alt="">
+  <img class="only-dark" src="/doodleduo/assets/head-dark.svg" alt="">
+  <img class="only-light" src="/doodleduo/assets/head.svg" alt="">
   <h1>Nothing drawn here</h1>
   <p>This page is not on the slate. The board is one click away.</p>
   <a href="/doodleduo/">Go to doodleduo</a>
