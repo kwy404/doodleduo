@@ -2,7 +2,7 @@
 // works the same at the site root or under a sub-path such as /doodleduo/app/.
 
 // precache:start
-const CACHE_VERSION = '212ea298c695';
+const CACHE_VERSION = '3e684135a598';
 const PRECACHE = [
   './',
   'app.css',

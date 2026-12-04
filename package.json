@@ -1,6 +1,6 @@
 {
   "name": "doodleduo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "An infinite whiteboard you draw on together with friends at the same time, peer to peer in the browser.",
   "keywords": [
@@ -39,10 +39,21 @@
     "serve": "node scripts/serve.mjs",
     "sw": "node scripts/build-sw.mjs",
     "sw:check": "node scripts/build-sw.mjs --check",
-    "icons": "node scripts/render-icons.mjs"
+    "icons": "node scripts/render-icons.mjs",
+    "site:build": "node site/build.mjs",
+    "site:check": "node site/build.mjs --check",
+    "site:og": "node site/og.mjs",
+    "site:fonts": "node scripts/fonts.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:layout": "node scripts/site-layout.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@fontsource-variable/nunito-sans": "^5.3.0",
+    "@fontsource-variable/sono": "^5.3.0",
+    "@fontsource/finger-paint": "^5.3.0",
+    "@fontsource/hachi-maru-pop": "^5.3.0",
+    "@fontsource/m-plus-rounded-1c": "^5.3.0",
     "@scure/bip39": "^2.4.0",
     "eslint": "^9.39.5",
     "globals": "^16.5.0",

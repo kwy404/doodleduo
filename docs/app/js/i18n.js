@@ -505,3 +505,11 @@ export function t(key, vars = {}) {
   for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
+
+/** The browser tab title in each language (the same as the site's app title). */
+export const TITLES = {
+  en: 'doodleduo: draw together',
+  pt: 'doodleduo: desenhe junto',
+  es: 'doodleduo: dibujar juntos',
+  ja: 'doodleduo: いっしょに描こう',
+};

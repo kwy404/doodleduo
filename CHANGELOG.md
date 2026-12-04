@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+Pairing without a second step, four languages and a new look.
+
+- Pairing has no confirmation step any more. The friend pastes, scans or opens the invite and both sides are connected right away: no words to type back, no approve prompt, no waiting for the host. The six words still authenticate the guest, because only a device that knows them can read the sealed offer or seal an answer, so a stranger on the relay cannot join. The old DTLS fingerprint words and their three tries are gone, and the tests fail on the old two step flow.
+- Friends you drew with are remembered on your device (a long random secret handed over inside the encrypted link) and reconnect on their own when you open the same board, with no new invite. The settings list them with a Forget button.
+- The app is now in English, Portuguese, Spanish and Japanese, picked from the browser, with the browser tab title translated too.
+- The settings use custom keyboard friendly controls (segmented choices, a combobox for the microphone, camera and speaker, a slider) in place of native select, radio and range inputs.
+- The website is redesigned as a steamed bathroom mirror you wipe with the pointer, with Mabel and Otto as rubber ducks, light and dark themes that hold up in forced dark browsers, and a tap knob to switch. It comes in four languages with hreflang, a sitemap, an og image, structured data and a styled 404 page. Fonts are self hosted and every asset is versioned.
+- READMEs in English, Portuguese, Spanish and Japanese.
+- Checks for all languages (npm run check:i18n), for the built site (npm run site:check) and for layout from 320 to 1920 pixels (npm run check:layout). CI uses actions/checkout and actions/setup-node v7.
+
 ## 0.1.0
 
 First release.

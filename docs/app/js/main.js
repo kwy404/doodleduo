@@ -16,7 +16,7 @@ import { Session, MAX_MEMBERS } from './session.js';
 import { MediaManager } from './media.js';
 import { REACTIONS } from '../core/chat.js';
 import { wordInputs } from './words-ui.js';
-import { bindStore, detectLang, tagOf, LANGS, pickLang, t } from './i18n.js';
+import { bindStore, detectLang, tagOf, LANGS, TITLES, pickLang, t } from './i18n.js';
 import { createControls } from './controls.js';
 import * as db from './db.js';
 import * as images from './images.js';
@@ -895,6 +895,7 @@ function setLang(lang) {
   S.lang = lang;
   setPref('lang', lang);
   document.documentElement.lang = tagOf(lang);
+  document.title = TITLES[lang] || TITLES.en;
 }
 
 /** A link from the website can carry the language: ?lang=ja. It is saved, then removed from the address. */
@@ -1353,6 +1354,7 @@ async function start() {
   langFromAddress();
   applyTheme();
   document.documentElement.lang = tagOf(S.lang);
+  document.title = TITLES[S.lang] || TITLES.en;
   const profile = { id: replica, name: S.name || t('people.you'), color: S.me };
   session = new Session({ profile, turn: pref('turn', null) });
   session.media = media;
