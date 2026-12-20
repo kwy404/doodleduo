@@ -169,7 +169,7 @@ function buildPage(lang) {
 <button type="button" class="bt-lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" :aria-expanded="UI.lang ? 'true' : 'false'" aria-controls="lang-list" aria-label="${esc(t('nav.lang'))}: ${esc(t(`lang.${lang}`))}" @click="UI.lang = !UI.lang">${icon('globe')}<span>${lang.toUpperCase()}</span></button>
 <ul class="bt-lang-list" id="lang-list" aria-label="${esc(t('nav.lang'))}" style="display:none" v-show="UI.lang">${langItems}</ul>
 </div>
-<button type="button" class="bt-tap" aria-label="${esc(t('nav.theme'))}" title="${esc(t('nav.themeTitle'))}" aria-pressed="false" :aria-pressed="UI.dark ? 'true' : 'false'" @click="toggleTheme()">${tapKnob(C)}</button>
+<style>@media(max-width:480px){.sponsor-link{display:none!important}}</style><a class="bt-iconbtn sponsor-link" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><button type="button" class="bt-tap" aria-label="${esc(t('nav.theme'))}" title="${esc(t('nav.themeTitle'))}" aria-pressed="false" :aria-pressed="UI.dark ? 'true' : 'false'" @click="toggleTheme()">${tapKnob(C)}</button>
 <button type="button" class="bt-iconbtn bt-menu-btn" id="menu-btn" aria-label="${esc(t('nav.menu'))}" aria-controls="site-nav" aria-expanded="false" :aria-expanded="UI.open ? 'true' : 'false'" @click="UI.open = !UI.open">${icon('menu', 'bt-ic')}</button>
 </div></div></header>`;
 
